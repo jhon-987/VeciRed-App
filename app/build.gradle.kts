@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "udh.edu.vecired"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "udh.edu.vecired"
