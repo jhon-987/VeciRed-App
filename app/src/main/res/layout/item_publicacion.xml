@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp"
+    android:background="@color/white"
+    android:elevation="3dp">
+
+    <TextView
+        android:id="@+id/tvTituloPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_ejemplo"
+        android:textColor="@color/verde_principal"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvCategoria"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/categoria_ejemplo"
+        android:textColor="@color/gris_texto"
+        android:textSize="13sp"
+        android:layout_marginTop="5dp" />
+
+    <TextView
+        android:id="@+id/tvDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/descripcion_ejemplo"
+        android:textColor="@color/negro"
+        android:textSize="14sp"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvBarrio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/barrio_ejemplo"
+        android:textColor="@color/gris_texto"
+        android:textSize="13sp"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvPropietario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/propietario_ejemplo"
+        android:textColor="@color/gris_texto"
+        android:textSize="13sp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvEstado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/estado_ejemplo"
+        android:textColor="@color/verde_principal"
+        android:textStyle="bold"
+        android:textSize="12sp"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
