@@ -1,10 +1,15 @@
 package udh.edu.vecired.Controller;
 
+import static android.app.ProgressDialog.show;
+
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -57,5 +62,49 @@ public class RegistroActivity extends AppCompatActivity {
             etNombre.requestFocus();
             return;
         }
+
+        if (correo.isEmpty()) {
+            etCorreo.setError(getString(R.string.error_correo));
+            etCorreo.requestFocus();
+            return;
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            etCorreo.setError(getString(R.string.error_correo_invalido));
+            etCorreo.requestFocus();
+            return;
+        }
+
+        if (password.isEmpty()) {
+            etPassword.setError(getString(R.string.error_password));
+            etPassword.requestFocus();
+            return;
+        }
+
+        if (password.length() < 6){
+            etPassword.setError(getString(R.string.error_password_corta));
+            etPassword.requestFocus();
+            return;
+        }
+
+        if (spBarrio.getSelectedItemPosition() == 0){
+            Toast.makeText(this,
+                    R.string.error_barrio, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!cbTerminos.isChecked()) {
+            Toast.makeText(this, R.string.error_terminos,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Toast.makeText(this,
+                R.string.registro_validado,
+                Toast.LENGTH_LONG).show();
+
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("nombre_usuario", nombre);
+        startActivity(intent);
     }
 }
