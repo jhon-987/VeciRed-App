@@ -7,10 +7,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import udh.edu.vecired.Models.DatosPublicacion;
 import udh.edu.vecired.R;
+import udh.edu.vecired.Views.PublicacionAdapter;
 
 public class MainActivity extends AppCompatActivity {
+
+    private RecyclerView rvPublicaciones;
+    private PublicacionAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,5 +29,17 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        rvPublicaciones = findViewById(R.id.rvPublicaciones);
+
+        rvPublicaciones.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        adapter = new PublicacionAdapter(
+                DatosPublicacion.obtenerPublicaciones()
+        );
+
+        rvPublicaciones.setAdapter(adapter);
     }
 }

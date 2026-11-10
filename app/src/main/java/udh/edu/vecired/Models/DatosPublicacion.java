@@ -5,7 +5,7 @@ import java.util.List;
 
 public class DatosPublicacion {
 
-    public static List<Publicacion> ObtenerPublicaciones(){
+    public static List<Publicacion> obtenerPublicaciones(){
         List<Publicacion> lista = new ArrayList<>();
 
         lista.add(new Publicacion(
