@@ -9,6 +9,15 @@
     android:orientation="vertical"
     android:background="@color/fondo">
 
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/verde_principal"
+        app:title="VeciRed"
+        app:titleTextColor="@android:color/white"
+        app:menu="@menu/menu_principal" />
+
     <TextView
         android:id="@+id/tvBienvenida"
         android:layout_width="match_parent"

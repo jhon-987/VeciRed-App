@@ -57,4 +57,8 @@
     <string name="detalle_publicacion">Detalle de publicación</string>
     <string name="volver">Volver</string>
 
+    <!-- Menu -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
 </resources>
