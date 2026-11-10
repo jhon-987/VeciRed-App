@@ -1,5 +1,7 @@
 package udh.edu.vecired.Views;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import udh.edu.vecired.Controller.DetallePublicacionActivity;
 import udh.edu.vecired.Models.Publicacion;
 import udh.edu.vecired.R;
 
@@ -41,6 +44,21 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
         holder.tvBarrio.setText(publicacion.getBarrio());
         holder.tvPropietario.setText(publicacion.getPropietario());
         holder.tvEstado.setText(publicacion.getEstado());
+
+        holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+
+            Intent intent = new Intent(context, DetallePublicacionActivity.class);
+
+            intent.putExtra("titulo", publicacion.getTitulo());
+            intent.putExtra("categoria", publicacion.getCategoria());
+            intent.putExtra("descripcion", publicacion.getDescripcion());
+            intent.putExtra("estado", publicacion.getEstado());
+            intent.putExtra("barrio", publicacion.getBarrio());
+            intent.putExtra("propietario", publicacion.getPropietario());
+
+            context.startActivity(intent);
+        });
     }
 
     @Override
