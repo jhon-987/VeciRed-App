@@ -6,6 +6,10 @@
         android:title="@string/menu_inicio" />
 
     <item
+        android:id="@+id/menu_perfil"
+        android:title="@string/menu_perfil" />
+
+    <item
         android:id="@+id/menu_cerrar_sesion"
         android:title="@string/menu_cerrar_sesion" />
 

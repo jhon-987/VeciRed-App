@@ -59,6 +59,15 @@
 
     <!-- Menu -->
     <string name="menu_inicio">Inicio</string>
+    <string name="menu_perfil">Mi perfil</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Perfil -->
+    <string name="titulo_perfil">Mi perfil</string>
+    <string name="perfil_inicial">U</string>
+    <string name="perfil_nombre">Usuario VeciRed</string>
+    <string name="perfil_correo">usuario@vecired.com</string>
+    <string name="perfil_seccion">Información personal</string>
+    <string name="perfil_descripcion">Bienvenido a VeciRed. Aquí podrás consultar tu información de usuario.</string>
 
 </resources>
