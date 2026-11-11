@@ -27,6 +27,8 @@ public class CrearPublicacionActivity extends AppCompatActivity {
     private ImageView ivImagen;
     private Uri imagenSeleccionada;
 
+    private ActivityResultLauncher<Intent> selectorImagen;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
