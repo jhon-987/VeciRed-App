@@ -18,6 +18,16 @@
         app:titleTextColor="@android:color/white"
         app:menu="@menu/menu_principal" />
 
+    <Button
+        android:id="@+id/btnCrearPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="@string/crear_publicacion"
+        android:textAllCaps="false"
+        android:backgroundTint="#198754"
+        android:textColor="@android:color/white" />
+
     <TextView
         android:id="@+id/tvBienvenida"
         android:layout_width="match_parent"

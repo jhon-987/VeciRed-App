@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.Button;
+
 import androidx.appcompat.widget.Toolbar;
 
 
@@ -23,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
 
     private RecyclerView rvPublicaciones;
     private PublicacionAdapter adapter;
+
+    private Button btnCrearPublicacion;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +53,26 @@ public class MainActivity extends AppCompatActivity {
         );
 
         rvPublicaciones.setAdapter(adapter);
+
+        Button btnCrearPublicacion = findViewById(R.id.btnCrearPublicacion);
+
+        btnCrearPublicacion.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    CrearPublicacionActivity.class
+            );
+            startActivity(intent);
+        });
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
     }
 
     @Override
@@ -81,4 +105,6 @@ public class MainActivity extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
+
+
 }

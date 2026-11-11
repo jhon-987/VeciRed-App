@@ -19,6 +19,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import udh.edu.vecired.Models.DatosPublicacion;
+import udh.edu.vecired.Models.Publicacion;
 import udh.edu.vecired.R;
 
 public class CrearPublicacionActivity extends AppCompatActivity {
@@ -116,6 +118,20 @@ public class CrearPublicacionActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
             return;
         }
+
+        Publicacion nuevaPublicacion = new Publicacion(
+                DatosPublicacion.obtenerNuevoId(),
+                titulo,
+                descripcion,
+                categoria,
+                "Disponnible",
+                barrio,
+                "Usuario"
+        );
+
+        DatosPublicacion.agregarPublicacion(nuevaPublicacion);
+
+
 
         Toast.makeText(this,
                 "¡Publicación creada correctamente!",

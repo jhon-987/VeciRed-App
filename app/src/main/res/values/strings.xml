@@ -52,6 +52,7 @@
     <!-- Contenido main -->
     <string name="bienvenida">¡Bienvenido a VeciRed!</string>
     <string name="subtitulo_publicaciones">Descubre lo que tus vecinos comparten</string>
+    <string name="crear_publicacion">Crear publicación</string>
 
     <!-- Detalle publicacion -->
     <string name="detalle_publicacion">Detalle de publicación</string>

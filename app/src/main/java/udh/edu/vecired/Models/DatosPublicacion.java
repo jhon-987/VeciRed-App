@@ -5,10 +5,16 @@ import java.util.List;
 
 public class DatosPublicacion {
 
-    public static List<Publicacion> obtenerPublicaciones(){
-        List<Publicacion> lista = new ArrayList<>();
+    private static final List<Publicacion> listaPublicaciones =
+            new ArrayList<>();
 
-        lista.add(new Publicacion(
+    static {
+        cargarDatosIniciales();
+    }
+
+    private static void cargarDatosIniciales() {
+
+        listaPublicaciones.add(new Publicacion(
                 1,
                 "Taladro eléctrico",
                 "Presto mi taladro para trabajos domésticos.",
@@ -18,7 +24,7 @@ public class DatosPublicacion {
                 "Carlos"
         ));
 
-        lista.add(new Publicacion(
+        listaPublicaciones.add(new Publicacion(
                 2,
                 "Bicicleta montañera",
                 "Bicicleta disponible para préstamo.",
@@ -28,7 +34,7 @@ public class DatosPublicacion {
                 "María"
         ));
 
-        lista.add(new Publicacion(
+        listaPublicaciones.add(new Publicacion(
                 3,
                 "Servicio de jardinería",
                 "Ofrezco ayuda para cuidar jardines y plantas.",
@@ -38,7 +44,7 @@ public class DatosPublicacion {
                 "José"
         ));
 
-        lista.add(new Publicacion(
+        listaPublicaciones.add(new Publicacion(
                 4,
                 "Escalera de aluminio",
                 "Escalera de varios niveles para trabajos en casa.",
@@ -48,7 +54,7 @@ public class DatosPublicacion {
                 "Lucía"
         ));
 
-        lista.add(new Publicacion(
+        listaPublicaciones.add(new Publicacion(
                 5,
                 "Máquina de coser",
                 "Disponible para compartir con vecinos.",
@@ -57,7 +63,16 @@ public class DatosPublicacion {
                 "Zona Oeste",
                 "Andrea"
         ));
-
-        return lista;
     }
+        public static List<Publicacion> obtenerPublicaciones () {
+            return listaPublicaciones;
+        }
+
+        public static void agregarPublicacion (Publicacion publicacion){
+            listaPublicaciones.add(0, publicacion);
+        }
+
+        public static int obtenerNuevoId () {
+            return listaPublicaciones.size() + 1;
+        }
 }
