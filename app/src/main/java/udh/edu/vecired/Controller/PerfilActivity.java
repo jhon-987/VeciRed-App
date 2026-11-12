@@ -2,16 +2,28 @@ package udh.edu.vecired.Controller;
 
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
 
 public class PerfilActivity extends AppCompatActivity {
+
+    private TextView tvInicialPerfil, tvNombrePerfil, tvCorreoPerfil, tvBarrioPerfil;
+
+    private Button btnEditar;
+
+    private UsuarioController usuarioController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,9 +36,119 @@ public class PerfilActivity extends AppCompatActivity {
             return insets;
         });
 
+        tvInicialPerfil = findViewById(R.id.tvInicialPerfil);
+        tvNombrePerfil = findViewById(R.id.tvNombrePerfil);
+        tvCorreoPerfil = findViewById(R.id.tvCorreoPerfil);
+        tvBarrioPerfil = findViewById(R.id.tvBarrioPerfil);
+        btnEditar = findViewById(R.id.btnEditarPerfil);
+
+        btnEditar.setOnClickListener(v -> mostrarDialogoEdicion());
+
+        usuarioController = new UsuarioController();
+
+        cargarDatosPerfil();
+
         Button btnVolver = findViewById(R.id.btnVolverPerfil);
 
         btnVolver.setOnClickListener(v -> finish());
-
     }
+
+    private void cargarDatosPerfil(){
+        Usuario usuario = usuarioController.obtenerUsuarioActual();
+
+        if(usuario == null){
+            Toast.makeText(this, "No hay usuario con sesion iniciado",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        tvNombrePerfil.setText(usuario.getNombre());
+        tvCorreoPerfil.setText(usuario.getCorreo());
+        tvBarrioPerfil.setText("Barrio: "+ usuario.getBarrio());
+
+        if (usuario.getNombre() != null && !usuario.getNombre().trim().isEmpty()){
+            tvInicialPerfil.setText(
+                    usuario.getNombre().trim().substring(0,1).toUpperCase()
+            );
+        }
+    }
+
+
+    private void mostrarDialogoEdicion() {
+
+        Usuario usuario = usuarioController.obtenerUsuarioActual();
+
+        if (usuario == null) {
+            return;
+        }
+
+        LinearLayout contenedor = new LinearLayout(this);
+        contenedor.setOrientation(LinearLayout.VERTICAL);
+        contenedor.setPadding(40, 10, 40, 0);
+
+        EditText etNombre = new EditText(this);
+        etNombre.setHint("Nombre completo");
+        etNombre.setSingleLine(true);
+        etNombre.setText(usuario.getNombre());
+
+        EditText etCorreo = new EditText(this);
+        etCorreo.setHint("Correo electrónico");
+        etCorreo.setSingleLine(true);
+        etCorreo.setInputType(
+                android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        );
+        etCorreo.setText(usuario.getCorreo());
+
+        EditText etBarrio = new EditText(this);
+        etBarrio.setHint("Barrio");
+        etBarrio.setSingleLine(true);
+        etBarrio.setText(usuario.getBarrio());
+
+        contenedor.addView(etNombre);
+        contenedor.addView(etCorreo);
+        contenedor.addView(etBarrio);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Editar perfil")
+                .setView(contenedor)
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Guardar", (dialog, which) -> {
+
+                    String nombre = etNombre.getText().toString().trim();
+                    String correo = etCorreo.getText().toString().trim();
+                    String barrio = etBarrio.getText().toString().trim();
+
+                    if (nombre.isEmpty() || correo.isEmpty() || barrio.isEmpty()) {
+                        Toast.makeText(this,
+                                "Completa todos los campos",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    if (!android.util.Patterns.EMAIL_ADDRESS
+                            .matcher(correo).matches()) {
+                        Toast.makeText(this,
+                                "Ingresa un correo válido",
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    if (usuarioController.actualizarPerfil(
+                            nombre, correo, barrio)) {
+
+                        cargarDatosPerfil();
+
+                        Toast.makeText(this,
+                                "Perfil actualizado correctamente",
+                                Toast.LENGTH_SHORT).show();
+
+                    } else {
+                        Toast.makeText(this,
+                                "No se pudo actualizar. Verifica el correo.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
 }

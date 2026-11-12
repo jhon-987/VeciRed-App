@@ -19,7 +19,7 @@ public class UsuarioController {
             }
         }
         usuarios.add(usuario);
-        return false;
+        return true;
     }
 
     public boolean iniciarSesion (String correo, String contrasena){

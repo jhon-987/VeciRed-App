@@ -55,6 +55,24 @@
             android:gravity="center"
             android:layout_marginTop="8dp" />
 
+        <TextView
+            android:id="@+id/tvBarrioPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/perfil_barrio"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnEditarPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_editar"
+            android:textAllCaps="false"
+            android:backgroundTint="#198754"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="20dp" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"

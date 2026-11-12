@@ -11,11 +11,10 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(int id, String nombre, String correo, String contraseña, String barrio) {
-        this.id = id;
+    public Usuario(String nombre, String correo, String contrasena, String barrio) {
         this.nombre = nombre;
         this.correo = correo;
-        this.contrasena = contraseña;
+        this.contrasena = contrasena;
         this.barrio = barrio;
     }
 
