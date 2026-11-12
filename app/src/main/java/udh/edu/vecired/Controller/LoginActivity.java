@@ -23,6 +23,8 @@ public class LoginActivity extends AppCompatActivity {
     CheckBox cbRecordar;
     Button btnIngresar, btnRegistro;
 
+    UsuarioController usuarioController = new UsuarioController();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,12 +73,18 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this, "Datos ingresados correctamente",
-                Toast.LENGTH_SHORT).show();
+        if (usuarioController.iniciarSesion(correo, password)) {
 
-        Intent intent = new Intent(this, MainActivity.class);
-        startActivity(intent);
-        finish();
+            Toast.makeText(this, "Bienvenido a VeciRed",
+                    Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        } else {
+            Toast.makeText(this, "Correo o contraseña incorrectos",
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 
 }

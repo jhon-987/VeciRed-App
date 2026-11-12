@@ -68,6 +68,8 @@
     <string name="perfil_inicial">U</string>
     <string name="perfil_nombre">Usuario VeciRed</string>
     <string name="perfil_correo">usuario@vecired.com</string>
+    <string name="perfil_barrio">Barrio</string>
+    <string name="perfil_editar">Editar perfil</string>
     <string name="perfil_seccion">Información personal</string>
     <string name="perfil_descripcion">Bienvenido a VeciRed. Aquí podrás consultar tu información de usuario.</string>
 

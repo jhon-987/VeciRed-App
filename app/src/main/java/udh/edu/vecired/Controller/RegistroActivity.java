@@ -17,6 +17,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
 
 public class RegistroActivity extends AppCompatActivity {
@@ -26,6 +27,7 @@ public class RegistroActivity extends AppCompatActivity {
     CheckBox cbTerminos;
     Button btnRegistrar, btnVolverLogin;
 
+    UsuarioController usuarioController = new UsuarioController();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,12 +101,23 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this,
-                R.string.registro_validado,
-                Toast.LENGTH_LONG).show();
+        String barrio = spBarrio.getSelectedItem().toString();
 
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.putExtra("nombre_usuario", nombre);
-        startActivity(intent);
+        Usuario usuario = new Usuario(nombre, correo, password, barrio);
+
+        if (usuarioController.registrarUsuario(usuario)) {
+
+            Toast.makeText(this,
+                    "Registro exitoso. Ahora inicia sesión.",
+                    Toast.LENGTH_LONG).show();
+
+            finish();
+
+        } else {
+
+            Toast.makeText(this,
+                    "Este correo ya está registrado.",
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 }
