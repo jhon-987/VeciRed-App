@@ -19,8 +19,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import udh.edu.vecired.Models.DatosPublicacion;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Models.CategoriasAdapter;
 import udh.edu.vecired.Models.Publicacion;
+import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
 
 public class CrearPublicacionActivity extends AppCompatActivity {
@@ -29,6 +34,11 @@ public class CrearPublicacionActivity extends AppCompatActivity {
     private Spinner spCategoria;
     private ImageView ivImagen;
     private Uri imagenSeleccionada;
+    private Button btnSeleccionarImagen, btnPublicar;
+
+    private AppDatabase database;
+    private UsuarioController usuarioController;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private ActivityResultLauncher<Intent> selectorImagen;
 
@@ -43,35 +53,26 @@ public class CrearPublicacionActivity extends AppCompatActivity {
             return insets;
         });
 
+        database = AppDatabase.getDatabase(this);
+
+        usuarioController = new UsuarioController(this);
+
         etTitulo = findViewById(R.id.etTituloPublicacion);
         etDescripcion = findViewById(R.id.etDescripcionPublicacion);
         etBarrio = findViewById(R.id.etBarrioPublicacion);
         spCategoria = findViewById(R.id.spCategoriaPublicacion);
         ivImagen = findViewById(R.id.ivImagenPublicacion);
 
-        Button btnSeleccionarImagen = findViewById(R.id.btnSeleccionarImagen);
-        Button btnPublicar = findViewById(R.id.btnPublicar);
-
-        String[] categorias = {
-                "Seleccionar categoría",
-                "Herramientas",
-                "Hogar",
-                "Deportes",
-                "Electrodomésticos",
-                "Servicios",
-                "Otros"
-        };
+        btnSeleccionarImagen = findViewById(R.id.btnSeleccionarImagen);
+        btnPublicar = findViewById(R.id.btnPublicar);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
-                categorias
+                CategoriasAdapter.obtenerCategorias()
         );
 
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spCategoria.setAdapter(adapter);
 
         selectorImagen = registerForActivityResult(
@@ -80,9 +81,7 @@ public class CrearPublicacionActivity extends AppCompatActivity {
                     if (resultado.getResultCode() == Activity.RESULT_OK
                             && resultado.getData() != null) {
 
-                        imagenSeleccionada =
-                                resultado.getData().getData();
-
+                        imagenSeleccionada = resultado.getData().getData();
                         ivImagen.setImageURI(imagenSeleccionada);
                     }
                 }
@@ -104,8 +103,7 @@ public class CrearPublicacionActivity extends AppCompatActivity {
         String barrio = etBarrio.getText().toString().trim();
         String categoria = spCategoria.getSelectedItem().toString();
 
-        if (titulo.isEmpty() || descripcion.isEmpty()
-                || barrio.isEmpty()) {
+        if (titulo.isEmpty() || descripcion.isEmpty() || barrio.isEmpty()) {
             Toast.makeText(this,
                     "Completa todos los campos",
                     Toast.LENGTH_SHORT).show();
@@ -119,24 +117,33 @@ public class CrearPublicacionActivity extends AppCompatActivity {
             return;
         }
 
+        Usuario usuario = usuarioController.obtenerUsuarioActual();
+
+        if (usuario == null) {
+            Toast.makeText(this, "Debe iniciar sesion para publicar",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Publicacion nuevaPublicacion = new Publicacion(
-                DatosPublicacion.obtenerNuevoId(),
+                0,
                 titulo,
                 descripcion,
                 categoria,
                 "Disponnible",
                 barrio,
-                "Usuario"
+                usuario.getNombre(),
+                usuario.getId()
+
         );
+        executor.execute(() -> {
+            database.publicacionDao().insertar(nuevaPublicacion);
 
-        DatosPublicacion.agregarPublicacion(nuevaPublicacion);
-
-
-
-        Toast.makeText(this,
-                "¡Publicación creada correctamente!",
-                Toast.LENGTH_LONG).show();
-
-        finish();
+            runOnUiThread(() -> {
+                Toast.makeText(this, "Publicacion creada",
+                        Toast.LENGTH_LONG).show();
+                finish();
+            });
+        });
     }
 }

@@ -6,6 +6,10 @@
         android:title="@string/menu_inicio" />
 
     <item
+        android:id="@+id/menu_mis_publicaciones"
+        android:title="@string/menu_mis_publicaciones" />
+
+    <item
         android:id="@+id/menu_perfil"
         android:title="@string/menu_perfil" />
 
