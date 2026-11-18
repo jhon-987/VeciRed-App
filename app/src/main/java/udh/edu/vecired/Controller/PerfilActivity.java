@@ -1,3 +1,4 @@
+
 package udh.edu.vecired.Controller;
 
 import android.os.Bundle;
@@ -19,7 +20,8 @@ import udh.edu.vecired.R;
 
 public class PerfilActivity extends AppCompatActivity {
 
-    private TextView tvInicialPerfil, tvNombrePerfil, tvCorreoPerfil, tvBarrioPerfil;
+    private TextView tvInicialPerfil, tvNombrePerfil,
+            tvCorreoPerfil, tvBarrioPerfil;
 
     private Button btnEditar;
 
@@ -30,21 +32,33 @@ public class PerfilActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_perfil);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        usuarioController = new UsuarioController(this);
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main), (v, insets) -> {
+
+                    Insets systemBars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars());
+
+                    v.setPadding(
+                            systemBars.left,
+                            systemBars.top,
+                            systemBars.right,
+                            systemBars.bottom
+                    );
+
+                    return insets;
+                });
 
         tvInicialPerfil = findViewById(R.id.tvInicialPerfil);
         tvNombrePerfil = findViewById(R.id.tvNombrePerfil);
         tvCorreoPerfil = findViewById(R.id.tvCorreoPerfil);
         tvBarrioPerfil = findViewById(R.id.tvBarrioPerfil);
+
         btnEditar = findViewById(R.id.btnEditarPerfil);
 
         btnEditar.setOnClickListener(v -> mostrarDialogoEdicion());
-
-        usuarioController = new UsuarioController();
 
         cargarDatosPerfil();
 
@@ -53,26 +67,32 @@ public class PerfilActivity extends AppCompatActivity {
         btnVolver.setOnClickListener(v -> finish());
     }
 
-    private void cargarDatosPerfil(){
+    private void cargarDatosPerfil() {
+
         Usuario usuario = usuarioController.obtenerUsuarioActual();
 
-        if(usuario == null){
-            Toast.makeText(this, "No hay usuario con sesion iniciado",
+        if (usuario == null) {
+            Toast.makeText(this,
+                    "No hay usuario con sesión iniciada",
                     Toast.LENGTH_SHORT).show();
+
             finish();
             return;
         }
+
         tvNombrePerfil.setText(usuario.getNombre());
         tvCorreoPerfil.setText(usuario.getCorreo());
-        tvBarrioPerfil.setText("Barrio: "+ usuario.getBarrio());
+        tvBarrioPerfil.setText("Barrio: " + usuario.getBarrio());
 
-        if (usuario.getNombre() != null && !usuario.getNombre().trim().isEmpty()){
+        if (usuario.getNombre() != null
+                && !usuario.getNombre().trim().isEmpty()) {
+
             tvInicialPerfil.setText(
-                    usuario.getNombre().trim().substring(0,1).toUpperCase()
+                    usuario.getNombre().trim()
+                            .substring(0, 1).toUpperCase()
             );
         }
     }
-
 
     private void mostrarDialogoEdicion() {
 
@@ -95,7 +115,8 @@ public class PerfilActivity extends AppCompatActivity {
         etCorreo.setHint("Correo electrónico");
         etCorreo.setSingleLine(true);
         etCorreo.setInputType(
-                android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+                android.text.InputType.TYPE_CLASS_TEXT
+                        | android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
         );
         etCorreo.setText(usuario.getCorreo());
 
@@ -118,7 +139,10 @@ public class PerfilActivity extends AppCompatActivity {
                     String correo = etCorreo.getText().toString().trim();
                     String barrio = etBarrio.getText().toString().trim();
 
-                    if (nombre.isEmpty() || correo.isEmpty() || barrio.isEmpty()) {
+                    if (nombre.isEmpty()
+                            || correo.isEmpty()
+                            || barrio.isEmpty()) {
+
                         Toast.makeText(this,
                                 "Completa todos los campos",
                                 Toast.LENGTH_SHORT).show();
@@ -127,28 +151,35 @@ public class PerfilActivity extends AppCompatActivity {
 
                     if (!android.util.Patterns.EMAIL_ADDRESS
                             .matcher(correo).matches()) {
+
                         Toast.makeText(this,
                                 "Ingresa un correo válido",
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
 
-                    if (usuarioController.actualizarPerfil(
-                            nombre, correo, barrio)) {
+                    usuarioController.actualizarPerfil(
+                            nombre,
+                            correo,
+                            barrio,
+                            resultado -> {
 
-                        cargarDatosPerfil();
+                                if (resultado) {
 
-                        Toast.makeText(this,
-                                "Perfil actualizado correctamente",
-                                Toast.LENGTH_SHORT).show();
+                                    cargarDatosPerfil();
 
-                    } else {
-                        Toast.makeText(this,
-                                "No se pudo actualizar. Verifica el correo.",
-                                Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .show();
+                                    Toast.makeText(this,
+                                            "Perfil actualizado correctamente",
+                                            Toast.LENGTH_SHORT).show();
+
+                                } else {
+
+                                    Toast.makeText(this,
+                                            "No se pudo actualizar. Verifica el correo.",
+                                            Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                    );
+                }).show();
     }
-
 }

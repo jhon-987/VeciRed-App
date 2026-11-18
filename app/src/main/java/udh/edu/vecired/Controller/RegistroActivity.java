@@ -27,7 +27,7 @@ public class RegistroActivity extends AppCompatActivity {
     CheckBox cbTerminos;
     Button btnRegistrar, btnVolverLogin;
 
-    UsuarioController usuarioController = new UsuarioController();
+    private UsuarioController usuarioController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +40,7 @@ public class RegistroActivity extends AppCompatActivity {
             return insets;
         });
 
+        usuarioController = new UsuarioController(this);
         etNombre = findViewById(R.id.etNombre);
         etCorreo = findViewById(R.id.etCorreo);
         etPassword = findViewById(R.id.etPassword);
@@ -105,19 +106,22 @@ public class RegistroActivity extends AppCompatActivity {
 
         Usuario usuario = new Usuario(nombre, correo, password, barrio);
 
-        if (usuarioController.registrarUsuario(usuario)) {
+        usuarioController.registrarUsuario(usuario,resultado -> {
 
-            Toast.makeText(this,
-                    "Registro exitoso. Ahora inicia sesión.",
-                    Toast.LENGTH_LONG).show();
+            if (resultado) {
 
-            finish();
+                Toast.makeText(this,
+                        "Registro exitoso. Ahora inicia sesión.",
+                        Toast.LENGTH_LONG).show();
 
-        } else {
+                finish();
 
-            Toast.makeText(this,
-                    "Este correo ya está registrado.",
-                    Toast.LENGTH_SHORT).show();
-        }
+            } else {
+
+                Toast.makeText(this,
+                        "Este correo ya está registrado.",
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

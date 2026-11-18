@@ -1,63 +1,117 @@
 package udh.edu.vecired.Controller;
 
-import java.util.ArrayList;
+import android.content.Context;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Database.UsuarioDao;
 import udh.edu.vecired.Models.Usuario;
 
 public class UsuarioController {
 
-    private static ArrayList<Usuario> usuarios = new ArrayList<>();
+    private final UsuarioDao usuarioDao;
     private static Usuario usuarioActual;
 
-    public boolean registrarUsuario(Usuario usuario){
-        if (usuario == null){
-            return false;
-        }
-        for (Usuario u: usuarios){
-            if (u.getCorreo().equalsIgnoreCase(usuario.getCorreo())){
-                return false;
-            }
-        }
-        usuarios.add(usuario);
-        return true;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public UsuarioController(Context context){
+        AppDatabase db = AppDatabase.getDatabase(context);
+        usuarioDao  = db.usuarioDao();
     }
 
-    public boolean iniciarSesion (String correo, String contrasena){
-        for (Usuario u: usuarios){
-            if (u.getCorreo().equalsIgnoreCase(correo) && u.getContrasena().equalsIgnoreCase(contrasena)){
-                usuarioActual = u;
-                return true;
+    public void registrarUsuario(Usuario usuario, ResultadoCallback<Boolean> callback){
+
+        executor.execute(() ->{
+            Usuario existente =
+                    usuarioDao.buscarPorCorreo(usuario.getCorreo());
+            boolean resultado = false;
+
+            if (existente == null){
+                usuarioDao.insertar(usuario);
+                resultado = true;
             }
-        }
-        return false;
+
+            boolean finalResultado = resultado;
+
+            android.os.Handler mainHandler =
+                    new android.os.Handler(android.os.Looper.getMainLooper());
+
+            mainHandler.post(() -> callback.onResultado(finalResultado));
+        });
+    }
+
+    public void iniciarSesion (
+            String correo,
+            String contrasena,
+            ResultadoCallback<Boolean> callback){
+
+        executor.execute(() -> {
+            Usuario usuario =
+                    usuarioDao.iniciarSesion(correo, contrasena);
+
+            boolean resultado = usuario != null;
+
+            if (resultado){
+                usuarioActual = usuario;
+            }
+
+            android.os.Handler mainHandler =
+                    new android.os.Handler(android.os.Looper.getMainLooper());
+
+            mainHandler.post(() -> callback.onResultado(resultado));
+        });
     }
 
     public Usuario obtenerUsuarioActual() {
         return usuarioActual;
     }
 
-    public boolean actualizarPerfil(String nombre, String correo, String barrio){
-        if (usuarioActual == null) {
-            return false;
+    public interface ResultadoCallback<T> {
+            void onResultado(T resultado);
         }
-
-        if (nombre.trim().isEmpty() || correo.trim().isEmpty() || barrio.trim().isEmpty()){
-            return false;
-        }
-
-        for (Usuario u: usuarios){
-            if (u != usuarioActual && u.getCorreo().equalsIgnoreCase(correo)){
-                return false;
-            }
-        }
-        usuarioActual.setNombre(nombre);
-        usuarioActual.setCorreo(correo);
-        usuarioActual.setBarrio(barrio);
-
-        return true;
-    }
-
     public void cerrarSesion(){
         usuarioActual = null;
+    }
+
+    public void actualizarPerfil(
+            String nombre,
+            String correo,
+            String barrio,
+            ResultadoCallback<Boolean> callback) {
+
+        executor.execute(() -> {
+
+            boolean resultado = false;
+
+            if (usuarioActual != null
+                    && !nombre.trim().isEmpty()
+                    && !correo.trim().isEmpty()
+                    && !barrio.trim().isEmpty()) {
+
+                Usuario existente = usuarioDao.buscarPorCorreo(correo);
+
+                if (existente == null
+                        || existente.getId() == usuarioActual.getId()) {
+
+                    usuarioActual.setNombre(nombre);
+                    usuarioActual.setCorreo(correo);
+                    usuarioActual.setBarrio(barrio);
+
+                    usuarioDao.actualizar(usuarioActual);
+                    resultado = true;
+                }
+            }
+
+            boolean finalResultado = resultado;
+
+            android.os.Handler mainHandler =
+                    new android.os.Handler(android.os.Looper.getMainLooper());
+
+            mainHandler.post(() ->
+                    callback.onResultado(finalResultado));
+        });
     }
 }
