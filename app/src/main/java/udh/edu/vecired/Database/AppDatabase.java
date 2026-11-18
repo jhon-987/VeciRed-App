@@ -1,0 +1,36 @@
+package udh.edu.vecired.Database;
+
+
+import android.content.Context;
+
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+
+import udh.edu.vecired.Models.Publicacion;
+import udh.edu.vecired.Models.Usuario;
+
+@Database(
+        entities = {Usuario.class, Publicacion.class},
+        version = 1,
+        exportSchema = false
+        )
+
+public abstract class AppDatabase extends RoomDatabase {
+
+    public abstract UsuarioDao usuarioDao();
+    public abstract PublicacionDao publicacionDao();
+
+    private static AppDatabase INSTANCE;
+
+    public static synchronized AppDatabase getDatabase(Context context){
+        if (INSTANCE == null){
+            INSTANCE = Room.databaseBuilder(
+                    context.getApplicationContext(),
+                    AppDatabase.class,
+                    "vecired_database"
+            ).build();
+        }
+        return INSTANCE;
+    }
+}

@@ -1,8 +1,14 @@
 package udh.edu.vecired.Models;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "usuarios")
 public class Usuario {
 
+    @PrimaryKey(autoGenerate = true)
     private int id;
+
     private String nombre;
     private String correo;
     private String contrasena;
@@ -10,7 +16,6 @@ public class Usuario {
 
     public Usuario() {
     }
-
     public Usuario(String nombre, String correo, String contrasena, String barrio) {
         this.nombre = nombre;
         this.correo = correo;
@@ -36,6 +41,14 @@ public class Usuario {
 
     public String getBarrio() {
         return barrio;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 
     public void setNombre(String nombre) {

@@ -1,7 +1,12 @@
 package udh.edu.vecired.Models;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "publicaciones")
 public class Publicacion {
 
+    @PrimaryKey(autoGenerate = true)
     private int id;
     private String titulo;
     private String descripcion;
