@@ -1,8 +1,12 @@
 package udh.edu.vecired.Controller;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,13 +14,26 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Models.Publicacion;
+import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
 
 public class DetallePublicacionActivity extends AppCompatActivity {
 
     private TextView tvTitulo;
-    TextView tvCategoria, tvDescripcion, tvEstado, tvBarrio, tvPropietario;
-    Button btnVolver;
+    private TextView tvCategoria, tvDescripcion, tvEstado, tvBarrio, tvPropietario;
+    private Button btnVolver, btnEditar, btnEliminar;
+    private UsuarioController usuarioController;
+    private int idPublicacion;
+    private int propietarioId;
+
+    private AppDatabase database;
+
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +53,23 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         tvBarrio = findViewById(R.id.tvDetalleBarrio);
         tvPropietario = findViewById(R.id.tvDetallePropietario);
         btnVolver = findViewById(R.id.btnVolver);
+        btnEditar = findViewById(R.id.btnEditar);
+        btnEliminar = findViewById(R.id.btnEliminar);
+
+        usuarioController = new UsuarioController(this);
+        database = AppDatabase.getDatabase(this);
+
+        idPublicacion = getIntent().getIntExtra("idPublicacion", -1);
+        propietarioId = getIntent().getIntExtra("propietarioId", -1);
+
+        Usuario usuario = usuarioController.obtenerUsuarioActual();
+        if (usuario != null && usuario.getId() == propietarioId) {
+            btnEditar.setVisibility(View.VISIBLE);
+            btnEliminar.setVisibility(View.VISIBLE);
+        } else {
+            btnEditar.setVisibility(View.GONE);
+            btnEliminar.setVisibility(View.GONE);
+        }
 
         String titulo = getIntent().getStringExtra("titulo");
         String categoria = getIntent().getStringExtra("categoria");
@@ -52,5 +86,74 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         tvPropietario.setText("Propietario: " + propietario);
 
         btnVolver.setOnClickListener(v -> finish());
+
+        btnEliminar.setOnClickListener(v -> {
+            if (propietarioId == usuarioController.obtenerUsuarioActual().getId()) {
+                eliminarPublicacion();
+            }
+        });
+
+        btnEditar.setOnClickListener(v -> {
+
+            Usuario usuarioActual =
+                    usuarioController.obtenerUsuarioActual();
+
+            if (usuarioActual != null &&
+                    usuarioActual.getId() == propietarioId) {
+
+                Intent intent = new Intent(
+                        DetallePublicacionActivity.this,
+                        EditarPublicacionActivity.class
+                );
+
+                intent.putExtra("idPublicacion", idPublicacion);
+
+                startActivity(intent);
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        cargarDetalle();
+    }
+
+    public void cargarDetalle() {
+        executor.execute(() -> {
+            Publicacion publicacion = database.publicacionDao().buscarPorId(idPublicacion);
+
+            runOnUiThread(() -> {
+                if (publicacion == null) {
+                    finish();
+                    return;
+                }
+
+                tvTitulo.setText(publicacion.getTitulo());
+                tvCategoria.setText("Categoría: " + publicacion.getCategoria());
+                tvDescripcion.setText("Descripción: " + publicacion.getDescripcion());
+                tvEstado.setText("Estado: " + publicacion.getEstado());
+                tvBarrio.setText("Barrio: " + publicacion.getBarrio());
+                tvPropietario.setText("Propietario: " + publicacion.getPropietario());
+            });
+        });
+    }
+
+    private void eliminarPublicacion() {
+        new AlertDialog.Builder(this).setTitle("Eliminar publicacion")
+                .setMessage("¿Estás seguro de que deseas eliminar esta publicación?")
+                .setPositiveButton("Si, eliminar", (dialog, which) -> {
+                    executor.execute(() -> {
+                        database.publicacionDao().eliminar(database.publicacionDao().buscarPorId(idPublicacion));
+
+                        runOnUiThread(() -> {
+                            Toast.makeText(this,
+                                    "Publicacion eliminada",
+                                    Toast.LENGTH_SHORT).show();
+
+                            finish();
+                        });
+                    });
+                }).setNegativeButton("Cancelar", null).show();
     }
 }

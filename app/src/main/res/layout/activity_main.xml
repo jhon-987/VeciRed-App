@@ -49,6 +49,42 @@
         android:paddingEnd="20dp"
         android:paddingBottom="12dp" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp">
+
+        <EditText
+            android:id="@+id/etBuscarPublicacion"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:hint="¿Qué estás buscando?"
+            android:singleLine="true"
+            android:inputType="text"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textSize="14sp"
+            android:background="@drawable/bg_busqueda" />
+
+        <ImageButton
+            android:id="@+id/btnFiltro"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_boton_filtro"
+            android:src="@drawable/ic_filtro"
+            android:contentDescription="Filtrar publicaciones"
+            app:tint="@color/verde_principal" />
+
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPublicaciones"
         android:layout_width="match_parent"

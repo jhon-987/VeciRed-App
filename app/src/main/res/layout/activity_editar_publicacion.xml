@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Controller.EditarPublicacionActivity"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Editar publicación"
+            android:textColor="@color/verde_principal"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:paddingBottom="24dp" />
+
+        <EditText
+            android:id="@+id/etEditarTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/editar_titulo"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/etEditarDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/editar_descripcion"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:gravity="top" />
+
+        <Spinner
+            android:id="@+id/spEditarCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/editar_categoria"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/etEditarEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/editar_estado"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/etEditarBarrio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/editar_barrio"
+            android:inputType="textCapSentences" />
+
+        <Button
+            android:id="@+id/btnGuardarCambios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/guardar_cambios"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde_principal" />
+
+        <Button
+            android:id="@+id/btnCancelarEdicion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cancelar"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+</ScrollView>

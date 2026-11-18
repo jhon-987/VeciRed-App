@@ -19,8 +19,14 @@ import udh.edu.vecired.R;
 public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.PublicacionViewHolder> {
 
     private List<Publicacion> listaPublicaciones;
-    public PublicacionAdapter(List<Publicacion> listaPublicaciones){
+    public PublicacionAdapter(List<Publicacion> listaPublicaciones) {
         this.listaPublicaciones = listaPublicaciones;
+    }
+
+    public void actualizarLista(List<Publicacion> nuevasPublicaciones) {
+        this.listaPublicaciones.clear();
+        this.listaPublicaciones.addAll(nuevasPublicaciones);
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -56,6 +62,8 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
             intent.putExtra("estado", publicacion.getEstado());
             intent.putExtra("barrio", publicacion.getBarrio());
             intent.putExtra("propietario", publicacion.getPropietario());
+            intent.putExtra("idPublicacion", publicacion.getId());
+            intent.putExtra("propietarioId", publicacion.getPropietarioId());
 
             context.startActivity(intent);
         });

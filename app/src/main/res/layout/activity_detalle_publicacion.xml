@@ -68,6 +68,22 @@
             android:paddingBottom="24dp" />
 
         <Button
+            android:id="@+id/btnEditar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/editar"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde_principal" />
+
+        <Button
+            android:id="@+id/btnEliminar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/eliminar"
+            android:textAllCaps="false"
+            android:backgroundTint="#D32F2F" />
+
+        <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

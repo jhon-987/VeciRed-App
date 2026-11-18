@@ -5,9 +5,11 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
 
 import androidx.appcompat.widget.Toolbar;
-
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,7 +19,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import udh.edu.vecired.Models.DatosPublicacion;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Models.CategoriasAdapter;
+import udh.edu.vecired.Models.Publicacion;
 import udh.edu.vecired.R;
 import udh.edu.vecired.Views.PublicacionAdapter;
 
@@ -25,8 +34,15 @@ public class MainActivity extends AppCompatActivity {
 
     private RecyclerView rvPublicaciones;
     private PublicacionAdapter adapter;
-
     private Button btnCrearPublicacion;
+    private AppDatabase database;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    private EditText etBuscarPublicacion;
+    private ImageButton btnFiltro;
+
+    private String categoriaSeleccionada = "Todas las categorías";
+    private String textoBusqueda = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,19 +58,54 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        database = AppDatabase.getDatabase(this);
+
+        etBuscarPublicacion = findViewById(R.id.etBuscarPublicacion);
+        btnFiltro = findViewById(R.id.btnFiltro);
+
         rvPublicaciones = findViewById(R.id.rvPublicaciones);
+        rvPublicaciones.setLayoutManager(new LinearLayoutManager(this));
 
-        rvPublicaciones.setLayoutManager(
-                new LinearLayoutManager(this)
+        btnFiltro.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(MainActivity.this, btnFiltro);
+
+            for (String categoria : CategoriasAdapter.obtenerCategoriasFiltro()) {
+                popup.getMenu().add(categoria);
+            }
+
+            popup.setOnMenuItemClickListener(item -> {
+                categoriaSeleccionada = item.getTitle().toString();
+
+                filtrarPublicaciones();
+                return true;
+            });
+
+            popup.show();
+        });
+
+        etBuscarPublicacion.addTextChangedListener(
+                new android.text.TextWatcher() {
+
+                    @Override
+                    public void beforeTextChanged(
+                            CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(
+                            CharSequence s, int start, int before, int count) {
+
+                        textoBusqueda = s.toString().trim();
+                        filtrarPublicaciones();
+                    }
+
+                    @Override
+                    public void afterTextChanged(android.text.Editable s) {
+                    }
+                }
         );
 
-        adapter = new PublicacionAdapter(
-                DatosPublicacion.obtenerPublicaciones()
-        );
-
-        rvPublicaciones.setAdapter(adapter);
-
-        Button btnCrearPublicacion = findViewById(R.id.btnCrearPublicacion);
+        btnCrearPublicacion = findViewById(R.id.btnCrearPublicacion);
 
         btnCrearPublicacion.setOnClickListener(v -> {
             Intent intent = new Intent(
@@ -65,14 +116,36 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void filtrarPublicaciones() {
+
+        executor.execute(() -> {
+
+            List<Publicacion> publicaciones =
+                    database.publicacionDao().buscarPorTextoYCategoria(
+                            textoBusqueda,
+                            categoriaSeleccionada
+                    );
+
+            runOnUiThread(() -> {
+
+                if (adapter == null) {
+                    adapter = new PublicacionAdapter(
+                            new ArrayList<>(publicaciones)
+                    );
+
+                    rvPublicaciones.setAdapter(adapter);
+
+                } else {
+                    adapter.actualizarLista(publicaciones);
+                }
+            });
+        });
+    }
 
     @Override
     protected void onResume() {
         super.onResume();
-
-        if (adapter != null) {
-            adapter.notifyDataSetChanged();
-        }
+        filtrarPublicaciones();
     }
 
     @Override
@@ -87,6 +160,15 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
 
         if (id == R.id.menu_inicio) {
+            return true;
+        }
+
+        if (id == R.id.menu_mis_publicaciones) {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MisPublicacionesActivity.class
+            );
+            startActivity(intent);
             return true;
         }
 
@@ -105,6 +187,4 @@ public class MainActivity extends AppCompatActivity {
 
         return super.onOptionsItemSelected(item);
     }
-
-
 }

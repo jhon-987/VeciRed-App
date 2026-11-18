@@ -30,4 +30,14 @@ public interface PublicacionDao {
 
     @Delete
     void eliminar(Publicacion publicacion);
+
+    @Query("SELECT * FROM publicaciones WHERE propietarioId = :usuarioId ORDER BY id DESC")
+    List<Publicacion> obtenerPorPropietario(int usuarioId);
+
+    @Query("SELECT * FROM publicaciones " +
+            "WHERE (:categoria = 'Todas las categorías' OR categoria = :categoria) " +
+            "AND (titulo LIKE '%' || :texto || '%' COLLATE NOCASE " +
+            "OR descripcion LIKE '%' || :texto || '%' COLLATE NOCASE) " +
+            "ORDER BY id DESC")
+    List<Publicacion> buscarPorTextoYCategoria(String texto, String categoria);
 }

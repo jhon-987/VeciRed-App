@@ -49,6 +49,10 @@
     <string name="propietario_ejemplo">Publicado por</string>
     <string name="estado_ejemplo">Disponible</string>
 
+    <!-- Mis Publicaciones -->
+    <string name="titulo_mis_publicaciones">Mis publicación</string>
+    <string name="subtitulo_mis_publicaciones">Publicaciones que has compartido con tu comunidad</string>
+
     <!-- Contenido main -->
     <string name="bienvenida">¡Bienvenido a VeciRed!</string>
     <string name="subtitulo_publicaciones">Descubre lo que tus vecinos comparten</string>
@@ -56,11 +60,14 @@
 
     <!-- Detalle publicacion -->
     <string name="detalle_publicacion">Detalle de publicación</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
     <string name="volver">Volver</string>
 
     <!-- Menu -->
     <string name="menu_inicio">Inicio</string>
     <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_mis_publicaciones">Mis publicaiones</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
 
     <!-- Perfil -->
@@ -72,5 +79,14 @@
     <string name="perfil_editar">Editar perfil</string>
     <string name="perfil_seccion">Información personal</string>
     <string name="perfil_descripcion">Bienvenido a VeciRed. Aquí podrás consultar tu información de usuario.</string>
+
+    <string name="editar_publicacion">Editar publicación</string>
+    <string name="editar_titulo">Título</string>
+    <string name="editar_descripcion">Descripción</string>
+    <string name="editar_categoria">Categoría</string>
+    <string name="editar_estado">Estado</string>
+    <string name="editar_barrio">Barrio</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="cancelar">Cancelar</string>
 
 </resources>
