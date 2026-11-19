@@ -84,6 +84,15 @@
             android:backgroundTint="#D32F2F" />
 
         <Button
+            android:id="@+id/btnSolicitar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/solicitar"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde_principal"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

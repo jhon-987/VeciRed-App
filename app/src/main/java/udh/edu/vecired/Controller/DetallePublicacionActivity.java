@@ -18,6 +18,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Database.UsuarioDao;
 import udh.edu.vecired.Models.Publicacion;
 import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
@@ -26,7 +27,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
 
     private TextView tvTitulo;
     private TextView tvCategoria, tvDescripcion, tvEstado, tvBarrio, tvPropietario;
-    private Button btnVolver, btnEditar, btnEliminar;
+    private Button btnVolver, btnEditar, btnEliminar, btnSolicitar;
     private UsuarioController usuarioController;
     private int idPublicacion;
     private int propietarioId;
@@ -55,6 +56,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         btnVolver = findViewById(R.id.btnVolver);
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
+        btnSolicitar = findViewById(R.id.btnSolicitar);
 
         usuarioController = new UsuarioController(this);
         database = AppDatabase.getDatabase(this);
@@ -66,9 +68,11 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         if (usuario != null && usuario.getId() == propietarioId) {
             btnEditar.setVisibility(View.VISIBLE);
             btnEliminar.setVisibility(View.VISIBLE);
+            btnSolicitar.setVisibility(View.GONE);
         } else {
             btnEditar.setVisibility(View.GONE);
             btnEliminar.setVisibility(View.GONE);
+            btnSolicitar.setVisibility(View.VISIBLE);
         }
 
         String titulo = getIntent().getStringExtra("titulo");
@@ -86,6 +90,25 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         tvPropietario.setText("Propietario: " + propietario);
 
         btnVolver.setOnClickListener(v -> finish());
+
+        btnSolicitar.setOnClickListener(v -> {
+            Usuario usuarioAtual = usuarioController.obtenerUsuarioActual();
+            if (usuarioAtual == null) {
+                Toast.makeText(this, "Debes inciar sesion para solicitar", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (usuarioAtual.getId() == propietarioId) {
+                Toast.makeText(this, "No puedes solicitar tu propia publicacion", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Intent intent = new Intent(DetallePublicacionActivity.this, EnviarSolicitudActivity.class);
+
+            intent.putExtra("publicacionId", idPublicacion);
+            intent.putExtra("propietarioId", propietarioId);
+
+            startActivity(intent);
+        });
 
         btnEliminar.setOnClickListener(v -> {
             if (propietarioId == usuarioController.obtenerUsuarioActual().getId()) {

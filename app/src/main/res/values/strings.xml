@@ -62,6 +62,7 @@
     <string name="detalle_publicacion">Detalle de publicación</string>
     <string name="editar">Editar</string>
     <string name="eliminar">Eliminar</string>
+    <string name="solicitar">Solicitar</string>
     <string name="volver">Volver</string>
 
     <!-- Menu -->
@@ -88,5 +89,31 @@
     <string name="editar_barrio">Barrio</string>
     <string name="guardar_cambios">Guardar cambios</string>
     <string name="cancelar">Cancelar</string>
+
+    <!-- Solicitudes -->
+    <string name="enviar_solicitud">Enviar solicitud</string>
+    <string name="tipo_solicitud">¿Qué deseas solicitar?</string>
+    <string name="prestamo">Préstamo</string>
+    <string name="intercambio">Intercambio</string>
+    <string name="mensaje_propietario">Mensaje para el propietario</string>
+    <string name="mensaje_solicitud">Comunicate por si te interesa la publicación...</string>
+
+    <string name="solicitudes_recibidas">Solicitudes recibidas</string>
+    <string name="sin_solicitudes_recibidas">Todavía no has recibido solicitudes.</string>
+
+    <string name="aceptar">Aceptar</string>
+    <string name="rechazar">Rechazar</string>
+
+    <string name="menu_solicitudes_recibidas">Solicitudes recibidas</string>
+
+    <string name="publicacion_solicitud">Publicación:</string>
+    <string name="mensaje_solicitud_">Mensaje:</string>
+    <string name="fecha_solicitud">Fecha:</string>
+    <string name="estado_solicitud">Estado:</string>
+
+    <string name="mis_solicitudes">Mis solicitudes</string>
+    <string name="sin_solicitudes_enviadas">Todavía no has enviado solicitudes.</string>
+
+    <string name="menu_mis_solicitudes">Mis solicitudes</string>
 
 </resources>

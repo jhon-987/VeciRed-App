@@ -1,0 +1,135 @@
+package udh.edu.vecired.Views;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Models.Solicitud;
+import udh.edu.vecired.Models.Usuario;
+import udh.edu.vecired.R;
+
+public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<SolicitudesRecibidasAdapter.SolicitudViewHolder> {
+
+    private final List<Solicitud> listaSolicitudes;
+    private final List<Usuario> listaUsuarios;
+    private final AppDatabase database;
+
+    private final ExecutorService executor =
+            Executors.newSingleThreadExecutor();
+
+    public SolicitudesRecibidasAdapter(
+            List<Solicitud> listaSolicitudes,
+            List<Usuario> listaUsuarios,
+            AppDatabase database) {
+
+        this.listaSolicitudes = listaSolicitudes;
+        this.listaUsuarios = listaUsuarios;
+        this.database =database;
+    }
+
+    @NonNull
+    @Override
+    public SolicitudViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View vista = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_solicitud_recibida, parent, false);
+        return new SolicitudViewHolder(vista);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull SolicitudViewHolder holder, int position) {
+        Solicitud solicitud = listaSolicitudes.get(position);
+        Usuario usuario = listaUsuarios.get(position);
+
+        if (usuario != null) {
+            holder.tvSolicitante.setText(
+                    "Solicitante: " + usuario.getNombre()
+            );
+        } else {
+            holder.tvSolicitante.setText("Solicitante desconocido");
+        }
+
+        holder.tvTipo.setText(solicitud.getTipoSolicitud());
+        holder.tvMensaje.setText("Mensaje: " + solicitud.getMensaje());
+        holder.tvFecha.setText("Fecha: " + solicitud.getFechaSolicitud());
+        holder.tvEstado.setText("Estado: " + solicitud.getEstado());
+
+        boolean pendiente = "PENDIENTE".equals(solicitud.getEstado());
+
+        holder.layoutAcciones.setVisibility(
+                pendiente ? View.VISIBLE : View.GONE
+        );
+
+        holder.btnAceptar.setOnClickListener(v -> {
+            actualizarEstado(holder, solicitud, true);
+        });
+
+        holder.btnRechazar.setOnClickListener(v -> {
+            actualizarEstado(holder, solicitud, false);
+        });
+    }
+
+    private void actualizarEstado(
+            SolicitudViewHolder holder,
+            Solicitud solicitud,
+            boolean aceptar) {
+
+        holder.btnAceptar.setEnabled(false);
+        holder.btnRechazar.setEnabled(false);
+
+        executor.execute(() -> {
+
+            if (aceptar) {database.solicitudDao().aceptarSolicitud(solicitud.getId());
+                solicitud.setEstado("ACEPTADA");
+            } else {
+                database.solicitudDao().rechazarSolicitud(solicitud.getId());
+                solicitud.setEstado("RECHAZADA");
+            }
+
+            holder.itemView.post(() -> {
+                notifyItemChanged(holder.getBindingAdapterPosition());
+
+                Toast.makeText(holder.itemView.getContext(), aceptar
+                                ? "Solicitud aceptada"
+                                : "Solicitud rechazada",
+                        Toast.LENGTH_SHORT).show();
+            });
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return listaSolicitudes.size();
+    }
+
+    static class SolicitudViewHolder extends RecyclerView.ViewHolder {
+        TextView tvTipo, tvSolicitante, tvMensaje, tvFecha, tvEstado;
+        LinearLayout layoutAcciones;
+        Button btnAceptar, btnRechazar;
+
+        public SolicitudViewHolder (@NonNull View itemView) {
+            super(itemView);
+
+            tvTipo = itemView.findViewById(R.id.tvTipoSolicitud);
+            tvSolicitante = itemView.findViewById(R.id.tvSolicitante);
+            tvMensaje = itemView.findViewById(R.id.tvMensajeSolicitud);
+            tvFecha = itemView.findViewById(R.id.tvFechaSolicitud);
+            tvEstado = itemView.findViewById(R.id.tvEstadoSolicitud);
+
+            layoutAcciones = itemView.findViewById(R.id.layoutAccionesSolicitud);
+            btnAceptar = itemView.findViewById(R.id.btnAceptarSolicitud);
+            btnRechazar = itemView.findViewById(R.id.btnRechazarSolicitud);
+        }
+    }
+}

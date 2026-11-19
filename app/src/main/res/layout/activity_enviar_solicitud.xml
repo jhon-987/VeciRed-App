@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Controller.EnviarSolicitudActivity"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/enviar_solicitud"
+            android:textColor="@color/verde_principal"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:paddingBottom="20dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/tipo_solicitud"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <RadioGroup
+            android:id="@+id/rgTipoSolicitud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbPrestamo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/prestamo" />
+
+            <RadioButton
+                android:id="@+id/rbIntercambio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/intercambio" />
+
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/mensaje_propietario"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:paddingTop="20dp"
+            android:paddingBottom="10dp" />
+
+        <EditText
+            android:id="@+id/etMensajeSolicitud"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:gravity="top"
+            android:hint="@string/mensaje_solicitud"
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:background="@android:drawable/edit_text" />
+
+        <Button
+            android:id="@+id/btnEnviarSolicitud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/enviar_solicitud"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde_principal" />
+
+        <Button
+            android:id="@+id/btnCancelarSolicitud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cancelar"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/verde_principal" />
+
+    </LinearLayout>
+</ScrollView>

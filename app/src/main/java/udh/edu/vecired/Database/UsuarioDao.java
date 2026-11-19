@@ -26,4 +26,7 @@ public interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios WHERE correo = :correo AND contrasena = :contrasena LIMIT 1")
     Usuario iniciarSesion(String correo, String contrasena);
+
+    @Query("SELECT * FROM usuarios WHERE id = :usuarioId LIMIT 1")
+    Usuario buscarPorId(int usuarioId);
 }

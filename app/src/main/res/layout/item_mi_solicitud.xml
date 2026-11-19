@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_margin="8dp"
+    android:background="@drawable/fondo_item_solicitud">
+
+    <TextView
+        android:id="@+id/tvPublicacionSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/publicacion_solicitud"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:textColor="@color/verde_principal" />
+
+    <TextView
+        android:id="@+id/tvTipoMiSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tipo_solicitud"
+        android:layout_marginTop="8dp"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvMensajeMiSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/mensaje_solicitud_"
+        android:layout_marginTop="6dp"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvFechaMiSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/fecha_solicitud"
+        android:layout_marginTop="6dp"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tvEstadoMiSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/estado_solicitud"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp"
+        android:textSize="15sp" />
+
+</LinearLayout>

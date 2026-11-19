@@ -13,3 +13,19 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Bases de datos locales Room
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Carpetas de bases de datos
+/databases/
+
+# Configuración local de Android Studio
+.idea/
+
+# Archivos y carpetas ajenos al proyecto
+*.lnk
+/VeciRed-App/

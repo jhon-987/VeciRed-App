@@ -10,6 +10,14 @@
         android:title="@string/menu_mis_publicaciones" />
 
     <item
+        android:id="@+id/menu_mis_solicitudes"
+        android:title="@string/menu_mis_solicitudes" />
+
+    <item
+        android:id="@+id/menu_solicitudes_recibidas"
+        android:title="@string/menu_solicitudes_recibidas" />
+
+    <item
         android:id="@+id/menu_perfil"
         android:title="@string/menu_perfil" />
 

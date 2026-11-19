@@ -172,6 +172,24 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
 
+        if (id == R.id.menu_mis_solicitudes) {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MisSolicitudesActivity.class
+            );
+            startActivity(intent);
+            return true;
+        }
+
+        if (id == R.id.menu_solicitudes_recibidas) {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    SolicitudesRecibidasActivity.class
+            );
+            startActivity(intent);
+            return true;
+        }
+
         if (id == R.id.menu_perfil) {
             Intent intent = new Intent(MainActivity.this, PerfilActivity.class);
             startActivity(intent);
