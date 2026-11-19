@@ -116,4 +116,12 @@
 
     <string name="menu_mis_solicitudes">Mis solicitudes</string>
 
+    <!-- Mensajes -->
+    <string name="mensaje_vacio">Escribe un mensaje</string>
+
+    <string name="chat">Chat</string>
+    <string name="enviar_mensaje">Enviar mensaje</string>
+
+    <string name="mis_chats">Mis chats</string>
+
 </resources>

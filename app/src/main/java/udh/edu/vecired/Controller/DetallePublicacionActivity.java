@@ -18,7 +18,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import udh.edu.vecired.Database.AppDatabase;
-import udh.edu.vecired.Database.UsuarioDao;
 import udh.edu.vecired.Models.Publicacion;
 import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
@@ -27,7 +26,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
 
     private TextView tvTitulo;
     private TextView tvCategoria, tvDescripcion, tvEstado, tvBarrio, tvPropietario;
-    private Button btnVolver, btnEditar, btnEliminar, btnSolicitar;
+    private Button btnVolver, btnEditar, btnEliminar, btnSolicitar, btnAbrirChat;
     private UsuarioController usuarioController;
     private int idPublicacion;
     private int propietarioId;
@@ -57,6 +56,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
         btnSolicitar = findViewById(R.id.btnSolicitar);
+        btnAbrirChat = findViewById(R.id.btnAbrirChat);
 
         usuarioController = new UsuarioController(this);
         database = AppDatabase.getDatabase(this);
@@ -69,10 +69,12 @@ public class DetallePublicacionActivity extends AppCompatActivity {
             btnEditar.setVisibility(View.VISIBLE);
             btnEliminar.setVisibility(View.VISIBLE);
             btnSolicitar.setVisibility(View.GONE);
+            btnAbrirChat.setVisibility(View.GONE);
         } else {
             btnEditar.setVisibility(View.GONE);
             btnEliminar.setVisibility(View.GONE);
             btnSolicitar.setVisibility(View.VISIBLE);
+            btnAbrirChat.setVisibility(View.VISIBLE);
         }
 
         String titulo = getIntent().getStringExtra("titulo");
@@ -106,6 +108,26 @@ public class DetallePublicacionActivity extends AppCompatActivity {
 
             intent.putExtra("publicacionId", idPublicacion);
             intent.putExtra("propietarioId", propietarioId);
+
+            startActivity(intent);
+        });
+
+        btnAbrirChat.setOnClickListener(v -> {
+
+            Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
+
+            if (usuarioActual == null) {
+                Toast.makeText(this,
+                        "Debes iniciar sesión para enviar mensajes",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Intent intent = new Intent(DetallePublicacionActivity.this,
+                    ChatActivity.class);
+
+            intent.putExtra("receptorId", propietarioId);
+            intent.putExtra("nombreUsuario", getIntent().getStringExtra("propietario"));
 
             startActivity(intent);
         });

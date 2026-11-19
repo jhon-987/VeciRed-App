@@ -93,6 +93,14 @@
             android:visibility="gone" />
 
         <Button
+            android:id="@+id/btnAbrirChat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/enviar_mensaje"
+            android:backgroundTint="#198754"
+            android:textColor="#FFFFFF" />
+
+        <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

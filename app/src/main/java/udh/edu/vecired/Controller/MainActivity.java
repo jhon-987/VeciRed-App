@@ -163,6 +163,18 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
 
+        if (item.getItemId() == R.id.menu_mis_chats) {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MisChatsActivity.class
+            );
+
+            startActivity(intent);
+            return true;
+        }
+
+
         if (id == R.id.menu_mis_publicaciones) {
             Intent intent = new Intent(
                     MainActivity.this,
