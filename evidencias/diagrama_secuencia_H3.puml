@@ -1,0 +1,39 @@
+
+@startuml
+title Diagrama de Secuencia - Registrar Publicación
+
+autonumber
+
+actor Usuario
+boundary "PublicacionActivity" as Vista
+control "PublicacionController" as Controlador
+entity "Publicacion" as Modelo
+database "PublicacionDao" as DAO
+database "Room / SQLite" as BD
+
+Usuario -> Vista: Completa formulario
+Usuario -> Vista: Presiona Registrar
+
+Vista -> Controlador: registrarPublicacion(datos)
+
+Controlador -> Controlador: Validar información
+
+alt Datos válidos
+    Controlador -> Modelo: Crear objeto Publicacion
+    Modelo --> Controlador: Objeto creado
+
+    Controlador -> DAO: insertar(publicacion)
+    DAO -> BD: INSERT publicación
+    BD --> DAO: Registro almacenado
+    DAO --> Controlador: Confirmación
+
+    Controlador --> Vista: Registro exitoso
+    Vista -> Vista: Actualizar listado
+    Vista --> Usuario: Mostrar publicación registrada
+
+else Datos inválidos
+    Controlador --> Vista: Informar error de validación
+    Vista --> Usuario: Mostrar mensaje de error
+end
+
+@enduml

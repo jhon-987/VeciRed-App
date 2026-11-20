@@ -1,0 +1,69 @@
+
+@startuml
+title Diagrama de Arquitectura - VeciRed
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "VIEWS" {
+    [InicioActivity]
+    [PublicacionActivity]
+    [SolicitudActivity]
+    [ChatActivity]
+    [PerfilActivity]
+}
+
+package "CONTROLLER" {
+    [UsuarioController]
+    [PublicacionController]
+    [SolicitudController]
+    [MensajeController]
+}
+
+package "MODELS" {
+    [Usuario]
+    [Publicacion]
+    [Solicitud]
+    [Mensaje]
+    [Conversacion]
+}
+
+package "DATABASE" {
+    [AppDatabase]
+    [UsuarioDao]
+    [PublicacionDao]
+    [SolicitudDao]
+    [MensajeDao]
+    database "Room / SQLite" as DB
+}
+
+' Interacción de las vistas con los controladores
+[InicioActivity] --> [UsuarioController]
+[PerfilActivity] --> [UsuarioController]
+
+[PublicacionActivity] --> [PublicacionController]
+[SolicitudActivity] --> [SolicitudController]
+[ChatActivity] --> [MensajeController]
+
+' Controladores y modelos
+[UsuarioController] --> [Usuario]
+[PublicacionController] --> [Publicacion]
+[SolicitudController] --> [Solicitud]
+[MensajeController] --> [Mensaje]
+[MensajeController] --> [Conversacion]
+
+' Acceso a datos
+[UsuarioController] --> [UsuarioDao]
+[PublicacionController] --> [PublicacionDao]
+[SolicitudController] --> [SolicitudDao]
+[MensajeController] --> [MensajeDao]
+
+[UsuarioDao] --> [AppDatabase]
+[PublicacionDao] --> [AppDatabase]
+[SolicitudDao] --> [AppDatabase]
+[MensajeDao] --> [AppDatabase]
+
+[AppDatabase] --> DB
+
+@enduml
