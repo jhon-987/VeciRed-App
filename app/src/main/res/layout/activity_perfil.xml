@@ -63,6 +63,50 @@
             android:text="@string/perfil_barrio"
             android:layout_marginTop="8dp" />
 
+        <TextView
+            android:id="@+id/tvPromedioValoraciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_sin_calificaciones"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#D69E00"
+            android:gravity="center"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/tvCantidadValoraciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_cantidad_valoraciones"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_opiniones"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvValoraciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <TextView
+            android:id="@+id/tvSinValoraciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_sin_opiniones"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="12dp" />
+
         <Button
             android:id="@+id/btnEditarPerfil"
             android:layout_width="match_parent"

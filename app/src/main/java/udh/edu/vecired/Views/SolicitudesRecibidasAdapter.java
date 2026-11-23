@@ -15,7 +15,8 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import udh.edu.vecired.Database.AppDatabase;
+import udh.edu.vecired.Controller.RegistrarValoracionActivity;
+import udh.edu.vecired.Controller.SolicitudController;
 import udh.edu.vecired.Models.Solicitud;
 import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
@@ -24,7 +25,8 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
 
     private final List<Solicitud> listaSolicitudes;
     private final List<Usuario> listaUsuarios;
-    private final AppDatabase database;
+    private final SolicitudController solicitudController;
+    private final int usuarioActualId;
 
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
@@ -32,11 +34,13 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
     public SolicitudesRecibidasAdapter(
             List<Solicitud> listaSolicitudes,
             List<Usuario> listaUsuarios,
-            AppDatabase database) {
+            SolicitudController solicitudController,
+            int usuarioActualId) {
 
         this.listaSolicitudes = listaSolicitudes;
         this.listaUsuarios = listaUsuarios;
-        this.database =database;
+        this.solicitudController = solicitudController;
+        this.usuarioActualId = usuarioActualId;
     }
 
     @NonNull
@@ -66,13 +70,42 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
         holder.tvEstado.setText("Estado: " + solicitud.getEstado());
 
         boolean pendiente = "PENDIENTE".equals(solicitud.getEstado());
+        boolean aceptada = "ACEPTADA".equals(solicitud.getEstado());
+        boolean completada = "COMPLETADA".equals(solicitud.getEstado());
+
+        holder.layoutFinalizarSolicitud.setVisibility(
+                aceptada ? View.VISIBLE : View.GONE
+        );
 
         holder.layoutAcciones.setVisibility(
                 pendiente ? View.VISIBLE : View.GONE
         );
 
+        holder.btnFinalizarSolicitud.setOnClickListener(v -> {
+            finalizarSolicitud(holder, solicitud);
+        });
+
         holder.btnAceptar.setOnClickListener(v -> {
             actualizarEstado(holder, solicitud, true);
+        });
+
+        holder.layoutCalificarSolicitante.setVisibility(
+                completada ? View.VISIBLE : View.GONE
+        );
+
+        holder.btnCalificarSolicitante.setOnClickListener(v -> {
+
+            android.content.Intent intent =
+                    new android.content.Intent(
+                            holder.itemView.getContext(),
+                            RegistrarValoracionActivity.class
+                    );
+
+            intent.putExtra("solicitudId", solicitud.getId());
+            intent.putExtra("usuarioValoradorId", usuarioActualId);
+            intent.putExtra("usuarioValoradoId", solicitud.getSolicitanteId());
+
+            holder.itemView.getContext().startActivity(intent);
         });
 
         holder.btnRechazar.setOnClickListener(v -> {
@@ -88,24 +121,79 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
         holder.btnAceptar.setEnabled(false);
         holder.btnRechazar.setEnabled(false);
 
-        executor.execute(() -> {
+        if (aceptar) {
+            solicitudController.aceptarSolicitud(
+                    solicitud.getId(),
+                    resultado -> {
+                        if (resultado) {
+                            solicitud.setEstado("ACEPTADA");
+                            Toast.makeText(
+                                    holder.itemView.getContext(),
+                                    "Solicitud aceptada",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                            notifyItemChanged(holder.getAdapterPosition());
+                        }
 
-            if (aceptar) {database.solicitudDao().aceptarSolicitud(solicitud.getId());
-                solicitud.setEstado("ACEPTADA");
-            } else {
-                database.solicitudDao().rechazarSolicitud(solicitud.getId());
-                solicitud.setEstado("RECHAZADA");
-            }
+                        holder.btnAceptar.setEnabled(true);
+                        holder.btnRechazar.setEnabled(true);
+                    }
+            );
+        } else {
+            solicitudController.rechazarSolicitud(
+                    solicitud.getId(),
+                    resultado -> {
+                        if (resultado) {
+                            solicitud.setEstado("RECHAZADA");
+                            Toast.makeText(
+                                    holder.itemView.getContext(),
+                                    "Solicitud rechazada",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                            notifyItemChanged(holder.getAdapterPosition());
+                        }
 
-            holder.itemView.post(() -> {
-                notifyItemChanged(holder.getBindingAdapterPosition());
+                        holder.btnAceptar.setEnabled(true);
+                        holder.btnRechazar.setEnabled(true);
+                    }
+            );
+        }
+    }
 
-                Toast.makeText(holder.itemView.getContext(), aceptar
-                                ? "Solicitud aceptada"
-                                : "Solicitud rechazada",
-                        Toast.LENGTH_SHORT).show();
-            });
-        });
+    private void finalizarSolicitud( SolicitudViewHolder holder, Solicitud solicitud) {
+
+        holder.btnFinalizarSolicitud.setEnabled(false);
+
+        solicitudController.completarSolicitud(
+                solicitud.getId(),
+                resultado -> {
+
+                    if (resultado) {
+                        solicitud.setEstado("COMPLETADA");
+
+                        Toast.makeText(
+                                holder.itemView.getContext(),
+                                "Solicitud finalizada correctamente",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        int posicion = holder.getAdapterPosition();
+
+                        if (posicion != RecyclerView.NO_POSITION) {
+                            notifyItemChanged(posicion);
+                        }
+
+                    } else {
+                        Toast.makeText(
+                                holder.itemView.getContext(),
+                                "No se pudo finalizar la solicitud",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+
+                    holder.btnFinalizarSolicitud.setEnabled(true);
+                }
+        );
     }
 
     @Override
@@ -115,8 +203,8 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
 
     static class SolicitudViewHolder extends RecyclerView.ViewHolder {
         TextView tvTipo, tvSolicitante, tvMensaje, tvFecha, tvEstado;
-        LinearLayout layoutAcciones;
-        Button btnAceptar, btnRechazar;
+        LinearLayout layoutAcciones, layoutFinalizarSolicitud, layoutCalificarSolicitante;
+        Button btnAceptar, btnRechazar, btnFinalizarSolicitud, btnCalificarSolicitante;
 
         public SolicitudViewHolder (@NonNull View itemView) {
             super(itemView);
@@ -130,6 +218,13 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
             layoutAcciones = itemView.findViewById(R.id.layoutAccionesSolicitud);
             btnAceptar = itemView.findViewById(R.id.btnAceptarSolicitud);
             btnRechazar = itemView.findViewById(R.id.btnRechazarSolicitud);
+
+            layoutFinalizarSolicitud = itemView.findViewById(R.id.layoutFinalizarSolicitud);
+            btnFinalizarSolicitud = itemView.findViewById(R.id.btnFinalizarSolicitud);
+
+            layoutCalificarSolicitante = itemView.findViewById(R.id.layoutCalificarSolicitante);
+
+            btnCalificarSolicitante = itemView.findViewById(R.id.btnCalificarSolicitante);
         }
     }
 }

@@ -28,6 +28,7 @@ public class MisSolicitudesActivity extends AppCompatActivity {
 
     private AppDatabase database;
     private UsuarioController usuarioController;
+    private SolicitudController solicitudController;
     private RecyclerView rvMisSolicitudes;
     private TextView tvSinSolicitudes;
 
@@ -47,6 +48,7 @@ public class MisSolicitudesActivity extends AppCompatActivity {
 
         database = AppDatabase.getDatabase(this);
         usuarioController = new UsuarioController(this);
+        solicitudController = new SolicitudController(this);
 
         rvMisSolicitudes = findViewById(R.id.rvMisSolicitudes);
         tvSinSolicitudes = findViewById(R.id.tvSinSolicitudes);
@@ -59,43 +61,55 @@ public class MisSolicitudesActivity extends AppCompatActivity {
     }
 
     private void cargarSolicitudes() {
+
         Usuario usuario = usuarioController.obtenerUsuarioActual();
 
         if (usuario == null) {
-            Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,
+                    "Debes iniciar sesión",
+                    Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        executor.execute(() -> {
-            List<Solicitud> solicitudes = database.solicitudDao().obtenerEnviadas(usuario.getId());
+        solicitudController.obtenerEnviadas(
+                usuario.getId(),
+                solicitudes -> {
 
-            List<Publicacion> publicaciones = new java.util.ArrayList<>();
+                    executor.execute(() -> { List<Publicacion> publicaciones =
+                                new java.util.ArrayList<>();
 
-            for (Solicitud solicitud : solicitudes) {
-                Publicacion publicacion = database.publicacionDao().buscarPorId(solicitud.getPublicacionId());
+                        for (Solicitud solicitud : solicitudes) {
 
-                publicaciones.add(publicacion);
-            }
+                            Publicacion publicacion = database.publicacionDao()
+                                            .buscarPorId(solicitud.getPublicacionId());
 
-            runOnUiThread(() -> {
-                if (solicitudes.isEmpty()) {
-                    tvSinSolicitudes.setVisibility(View.VISIBLE);
-                    rvMisSolicitudes.setVisibility(View.GONE);
-                }else {
-                    tvSinSolicitudes.setVisibility(View.GONE);
-                    rvMisSolicitudes.setVisibility(View.VISIBLE);
+                            publicaciones.add(publicacion);
+                        }
 
-                    MisSolicitudesAdapter adapter =
-                            new MisSolicitudesAdapter(
-                                    solicitudes,
-                                    publicaciones
-                            );
-                    rvMisSolicitudes.setAdapter(adapter);
+                        runOnUiThread(() -> {
+
+                            if (solicitudes.isEmpty()) {
+                                tvSinSolicitudes.setVisibility(View.VISIBLE);
+                                rvMisSolicitudes.setVisibility(View.GONE);
+
+                            } else {
+                                tvSinSolicitudes.setVisibility(View.GONE);
+                                rvMisSolicitudes.setVisibility(View.VISIBLE);
+
+                                MisSolicitudesAdapter adapter =
+                                        new MisSolicitudesAdapter(solicitudes, publicaciones,
+                                                usuario.getId()
+                                        );
+
+                                rvMisSolicitudes.setAdapter(adapter);
+                            }
+                        });
+                    });
                 }
-            });
-        });
+        );
     }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();

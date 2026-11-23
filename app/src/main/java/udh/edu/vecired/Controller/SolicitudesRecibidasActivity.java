@@ -28,8 +28,9 @@ public class SolicitudesRecibidasActivity extends AppCompatActivity {
 
     private AppDatabase database;
     private UsuarioController usuarioController;
-
+    private SolicitudController solicitudController;
     private RecyclerView rvSolicitudes;
+    private int usuarioActualId;
     private TextView tvSinSolicitudes;
 
     private final ExecutorService executor =
@@ -48,6 +49,7 @@ public class SolicitudesRecibidasActivity extends AppCompatActivity {
 
         database = AppDatabase.getDatabase(this);
         usuarioController = new UsuarioController(this);
+        solicitudController = new SolicitudController(this);
 
         rvSolicitudes = findViewById(R.id.rvSolicitudesRecibidas);
         tvSinSolicitudes = findViewById(R.id.tvSinSolicitudes);
@@ -63,39 +65,43 @@ public class SolicitudesRecibidasActivity extends AppCompatActivity {
         Usuario usuario = usuarioController.obtenerUsuarioActual();
 
         if (usuario == null) {
-            Toast.makeText(this, "Debes inciar sesion", Toast.LENGTH_SHORT).show();
-
+            Toast.makeText(this, "Debes iniciar sesión",
+                    Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        executor.execute(() -> {
-            List<Solicitud> solicitudes = database.solicitudDao().obtenerRecibidas(usuario.getId());
+        usuarioActualId = usuario.getId();
+
+        solicitudController.obtenerRecibidas(usuario.getId(), solicitudes -> {
 
             List<Usuario> usuarios = new ArrayList<>();
 
-            for (Solicitud solicitud : solicitudes) {
+            executor.execute(() -> {
+                for (Solicitud solicitud : solicitudes) {
+                    Usuario solicitante = database.usuarioDao()
+                            .buscarPorId(solicitud.getSolicitanteId());
 
-                Usuario solicitante =
-                        database.usuarioDao()
-                                .buscarPorId(solicitud.getSolicitanteId());
-
-                usuarios.add(solicitante);
-            }
-
-            runOnUiThread(() -> {
-                if (solicitudes.isEmpty()) {
-                    tvSinSolicitudes.setVisibility(View.VISIBLE);
-                    rvSolicitudes.setVisibility(View.GONE);
-                }else {
-                    tvSinSolicitudes.setVisibility(View.GONE);
-                    rvSolicitudes.setVisibility(View.VISIBLE);
-
-                    SolicitudesRecibidasAdapter adapter = new SolicitudesRecibidasAdapter(
-                            solicitudes, usuarios, database);
-
-                    rvSolicitudes.setAdapter(adapter);
+                    usuarios.add(solicitante);
                 }
+
+                runOnUiThread(() -> {
+
+                    if (solicitudes.isEmpty()) {
+                        tvSinSolicitudes.setVisibility(View.VISIBLE);
+                        rvSolicitudes.setVisibility(View.GONE);
+                    } else {
+                        tvSinSolicitudes.setVisibility(View.GONE);
+                        rvSolicitudes.setVisibility(View.VISIBLE);
+
+                        SolicitudesRecibidasAdapter adapter =
+                                new SolicitudesRecibidasAdapter(
+                                        solicitudes, usuarios, solicitudController, usuarioActualId
+                                );
+
+                        rvSolicitudes.setAdapter(adapter);
+                    }
+                });
             });
         });
     }

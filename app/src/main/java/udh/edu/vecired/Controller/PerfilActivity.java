@@ -2,6 +2,7 @@
 package udh.edu.vecired.Controller;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -14,17 +15,23 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
+import udh.edu.vecired.Views.ValoracionesAdapter;
 
 public class PerfilActivity extends AppCompatActivity {
 
-    private TextView tvInicialPerfil, tvNombrePerfil,
-            tvCorreoPerfil, tvBarrioPerfil;
+    private TextView tvInicialPerfil, tvNombrePerfil, tvCorreoPerfil, tvBarrioPerfil,
+            tvPromedioValoraciones, tvCantidadValoraciones, tvSinValoraciones;
 
     private Button btnEditar;
 
+    private RecyclerView rvValoraciones;
+
+    private ValoracionController valoracionController;
     private UsuarioController usuarioController;
 
     @Override
@@ -34,6 +41,7 @@ public class PerfilActivity extends AppCompatActivity {
         setContentView(R.layout.activity_perfil);
 
         usuarioController = new UsuarioController(this);
+        valoracionController = new ValoracionController(this);
 
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
@@ -55,6 +63,12 @@ public class PerfilActivity extends AppCompatActivity {
         tvNombrePerfil = findViewById(R.id.tvNombrePerfil);
         tvCorreoPerfil = findViewById(R.id.tvCorreoPerfil);
         tvBarrioPerfil = findViewById(R.id.tvBarrioPerfil);
+        tvPromedioValoraciones = findViewById(R.id.tvPromedioValoraciones);
+        tvCantidadValoraciones = findViewById(R.id.tvCantidadValoraciones);
+        rvValoraciones = findViewById(R.id.rvValoraciones);
+        tvSinValoraciones = findViewById(R.id.tvSinValoraciones);
+
+        rvValoraciones.setLayoutManager(new LinearLayoutManager(this));
 
         btnEditar = findViewById(R.id.btnEditarPerfil);
 
@@ -83,6 +97,7 @@ public class PerfilActivity extends AppCompatActivity {
         tvNombrePerfil.setText(usuario.getNombre());
         tvCorreoPerfil.setText(usuario.getCorreo());
         tvBarrioPerfil.setText("Barrio: " + usuario.getBarrio());
+        cargarValoraciones(usuario.getId());
 
         if (usuario.getNombre() != null
                 && !usuario.getNombre().trim().isEmpty()) {
@@ -181,5 +196,55 @@ public class PerfilActivity extends AppCompatActivity {
                             }
                     );
                 }).show();
+    }
+
+    private void cargarValoraciones(int usuarioId) {
+
+        valoracionController.obtenerPromedio(usuarioId, promedio -> {
+
+            if (promedio != null) {
+                tvPromedioValoraciones.setText(
+                        String.format(java.util.Locale.getDefault(),
+                                "%.1f / 5 ★", promedio)
+                );
+            } else {
+                tvPromedioValoraciones.setText("Sin calificaciones");
+            }
+        });
+
+        valoracionController.contarValoraciones(usuarioId, cantidad -> {
+
+            tvCantidadValoraciones.setText(
+                    cantidad + (cantidad == 1 ? " valoración" : " valoraciones")
+            );
+        });
+
+        valoracionController.obtenerValoracion(usuarioId, valoraciones -> {
+
+            if (valoraciones == null || valoraciones.isEmpty()) {
+
+                rvValoraciones.setVisibility(View.GONE);
+                tvSinValoraciones.setVisibility(View.VISIBLE);
+
+            } else {
+
+                rvValoraciones.setVisibility(View.VISIBLE);
+                tvSinValoraciones.setVisibility(View.GONE);
+
+                ValoracionesAdapter adapter =
+                        new ValoracionesAdapter(valoraciones);
+
+                rvValoraciones.setAdapter(adapter);
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (valoracionController != null) {
+            valoracionController.cerrar();
+        }
     }
 }

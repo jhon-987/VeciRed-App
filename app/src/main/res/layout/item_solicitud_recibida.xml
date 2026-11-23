@@ -72,4 +72,38 @@
             android:textAllCaps="false" />
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/layoutFinalizarSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="12dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnFinalizarSolicitud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/finalizar_solicitud"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutCalificarSolicitante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnCalificarSolicitante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/calificar_usuario"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
 </LinearLayout>

@@ -15,10 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
-import udh.edu.vecired.Database.AppDatabase;
 import udh.edu.vecired.Models.Solicitud;
 import udh.edu.vecired.Models.Usuario;
 import udh.edu.vecired.R;
@@ -29,14 +26,11 @@ public class EnviarSolicitudActivity extends AppCompatActivity {
     private EditText etMensaje;
     private Button btnEnviar, btnCancelar;
 
-    private AppDatabase database;
+    private SolicitudController solicitudController;
     private UsuarioController usuarioController;
 
     private int publicacionId;
     private int propietarioId;
-
-    private final ExecutorService executor =
-            Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +48,7 @@ public class EnviarSolicitudActivity extends AppCompatActivity {
         btnEnviar = findViewById(R.id.btnEnviarSolicitud);
         btnCancelar = findViewById(R.id.btnCancelarSolicitud);
 
-        database = AppDatabase.getDatabase(this);
+        solicitudController = new SolicitudController(this);
         usuarioController = new UsuarioController(this);
 
         publicacionId = getIntent().getIntExtra("publicacionId", -1);
@@ -109,50 +103,41 @@ public class EnviarSolicitudActivity extends AppCompatActivity {
             return;
         }
 
+        Solicitud solicitud = new Solicitud();
+
+        solicitud.setPublicacionId(publicacionId);
+        solicitud.setSolicitanteId(usuario.getId());
+        solicitud.setPropietarioId(propietarioId);
+        solicitud.setTipoSolicitud(tipo);
+        solicitud.setMensaje(mensaje);
+        solicitud.setEstado("PENDIENTE");
+
+        String fecha = new SimpleDateFormat(
+                "dd/MM/yyyy HH:mm",
+                Locale.getDefault()
+        ).format(new Date());
+
+        solicitud.setFechaSolicitud(fecha);
+
         btnEnviar.setEnabled(false);
 
-        executor.execute(() -> {
+        solicitudController.registrarSolicitud(
+                solicitud,
+                resultado -> {
 
-            Solicitud existente = database.solicitudDao()
-                    .buscarSolicitudPendiente(publicacionId, usuario.getId());
-
-            if (existente != null) {
-                runOnUiThread(() -> {
                     btnEnviar.setEnabled(true);
-                    Toast.makeText(this,
-                            "Ya tienes una solicitud pendiente para esta publicación",
-                            Toast.LENGTH_LONG).show();
-                });
-                return;
-            }
 
-            Solicitud solicitud = new Solicitud();
-
-            solicitud.setPublicacionId(publicacionId);
-            solicitud.setSolicitanteId(usuario.getId());
-            solicitud.setPropietarioId(propietarioId);
-            solicitud.setTipoSolicitud(tipo);
-            solicitud.setMensaje(mensaje);
-            solicitud.setEstado("PENDIENTE");
-
-            String fecha = new SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
-
-            solicitud.setFechaSolicitud(fecha);
-
-            database.solicitudDao().insertar(solicitud);
-
-            runOnUiThread(() -> {
-                Toast.makeText(this, "Solicitud enviada correctamente",
-                        Toast.LENGTH_SHORT).show();
-                finish();
-            });
-        });
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        executor.shutdown();
+                    if (resultado) {
+                        Toast.makeText(this,
+                                "Solicitud enviada correctamente",
+                                Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        Toast.makeText(this,
+                                "Ya tienes una solicitud pendiente para esta publicación",
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+        );
     }
 }
