@@ -79,7 +79,7 @@ public class UsuarioController {
     public void actualizarPerfil(
             String nombre,
             String correo,
-            String barrio,
+            String direccion,
             ResultadoCallback<Boolean> callback) {
 
         executor.execute(() -> {
@@ -89,7 +89,7 @@ public class UsuarioController {
             if (usuarioActual != null
                     && !nombre.trim().isEmpty()
                     && !correo.trim().isEmpty()
-                    && !barrio.trim().isEmpty()) {
+                    && !direccion.trim().isEmpty()) {
 
                 Usuario existente = usuarioDao.buscarPorCorreo(correo);
 
@@ -98,7 +98,7 @@ public class UsuarioController {
 
                     usuarioActual.setNombre(nombre);
                     usuarioActual.setCorreo(correo);
-                    usuarioActual.setBarrio(barrio);
+                    usuarioActual.setDireccion(direccion);
 
                     usuarioDao.actualizar(usuarioActual);
                     resultado = true;

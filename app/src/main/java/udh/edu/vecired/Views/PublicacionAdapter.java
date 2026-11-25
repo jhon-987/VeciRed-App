@@ -31,7 +31,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
 
     @NonNull
     @Override
-    public PublicacionAdapter.PublicacionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public PublicacionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_publicacion, parent, false);
@@ -40,14 +40,14 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
     }
 
     @Override
-    public void onBindViewHolder(@NonNull PublicacionAdapter.PublicacionViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull PublicacionViewHolder holder, int position) {
 
         Publicacion publicacion = listaPublicaciones.get(position);
 
         holder.tvTitulo.setText(publicacion.getTitulo());
         holder.tvCategoria.setText(publicacion.getCategoria());
         holder.tvDescripcion.setText(publicacion.getDescripcion());
-        holder.tvBarrio.setText(publicacion.getBarrio());
+        holder.tvUbicacion.setText(publicacion.getUbicacion());
         holder.tvPropietario.setText(publicacion.getPropietario());
         holder.tvEstado.setText(publicacion.getEstado());
 
@@ -60,7 +60,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
             intent.putExtra("categoria", publicacion.getCategoria());
             intent.putExtra("descripcion", publicacion.getDescripcion());
             intent.putExtra("estado", publicacion.getEstado());
-            intent.putExtra("barrio", publicacion.getBarrio());
+            intent.putExtra("ubicacion", publicacion.getUbicacion());
             intent.putExtra("propietario", publicacion.getPropietario());
             intent.putExtra("idPublicacion", publicacion.getId());
             intent.putExtra("propietarioId", publicacion.getPropietarioId());
@@ -77,7 +77,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
     public static class PublicacionViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvTitulo, tvCategoria, tvDescripcion;
-        TextView tvBarrio, tvPropietario, tvEstado;
+        TextView tvUbicacion, tvPropietario, tvEstado;
 
         public PublicacionViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -85,7 +85,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
             tvTitulo = itemView.findViewById(R.id.tvTituloPublicacion);
             tvCategoria = itemView.findViewById(R.id.tvCategoria);
             tvDescripcion = itemView.findViewById(R.id.tvDescripcion);
-            tvBarrio = itemView.findViewById(R.id.tvBarrio);
+            tvUbicacion = itemView.findViewById(R.id.tvUbicacion);
             tvPropietario = itemView.findViewById(R.id.tvPropietario);
             tvEstado = itemView.findViewById(R.id.tvEstado);
         }

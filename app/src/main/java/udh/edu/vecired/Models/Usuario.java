@@ -12,15 +12,15 @@ public class Usuario {
     private String nombre;
     private String correo;
     private String contrasena;
-    private String barrio;
+    private String direccion;
 
     public Usuario() {
     }
-    public Usuario(String nombre, String correo, String contrasena, String barrio) {
+    public Usuario(String nombre, String correo, String contrasena, String direccion) {
         this.nombre = nombre;
         this.correo = correo;
         this.contrasena = contrasena;
-        this.barrio = barrio;
+        this.direccion = direccion;
     }
 
     public int getId() {
@@ -55,12 +55,12 @@ public class Usuario {
         this.contrasena = contrasena;
     }
 
-    public String getBarrio() {
-        return barrio;
+    public String getDireccion() {
+        return direccion;
     }
 
-    public void setBarrio(String barrio) {
-        this.barrio = barrio;
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 }
 

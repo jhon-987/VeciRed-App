@@ -1,145 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">VeciRed</string>
 
-    <!-- Login -->
-
+    <!-- LOGIN -->
     <string name="eslogan">Conectando vecinos, compartiendo oportunidades</string>
     <string name="iniciar_sesion">Iniciar Sesión</string>
-    <string name="correo">Correo Electronico</string>
+    <string name="correo">Correo Electrónico</string>
     <string name="contrasena">Contraseña</string>
-    <string name="recordar">Recordas mis datos</string>
+    <string name="recordar">Recordar mis datos</string>
     <string name="ingresar">Ingresar</string>
     <string name="crear_cuenta">Crear una cuenta</string>
 
-    <!-- Registro -->
-
-    <string name="titulo_registro">Unete a VeciRed</string>
+    <!-- REGISTRO -->
+    <string name="titulo_registro">Únete a VeciRed</string>
     <string name="subtitulo_registro">Crea tu cuenta</string>
-    <string name="nombre_completo">Nombre Completo</string>
-    <string name="barrio">Barrio o Urbanizacion</string>
-    <string name="aceptar_terminos">Acepto los terminos y condiciones</string>
+    <string name="nombre_completo">Nombre completo</string>
+    <string name="direccion">Dirección (calle, número, referencia)</string>
+    <string name="aceptar_terminos">Acepto los términos y condiciones</string>
     <string name="registrarme">Registrarme</string>
     <string name="ya_tengo_cuenta">Ya tengo una cuenta</string>
-    <string-array name="barrios">
-        <item>Centro</item>
-        <item>Zona norte</item>
-        <item>Zona sur</item>
-        <item>Zona este</item>
-        <item>Zona oeste</item>
-        <item>Otro</item>
-    </string-array>
 
-    <!-- Errores -->
+    <string name="registro_exitoso">Registro exitoso. Ahora inicia sesión.</string>
+    <string name="error_correo_registrado">Este correo ya está registrado.</string>
 
+    <!-- VALIDACIONES GENERALES Y REGISTRO -->
     <string name="error_nombre">Ingrese su nombre completo</string>
-    <string name="error_correo">Ingrese su correo electroico</string>
-    <string name="error_correo_invalido">Ingrese un correo valido</string>
+    <string name="error_correo">Ingrese su correo electrónico</string>
+    <string name="error_correo_invalido">Ingrese un correo válido</string>
     <string name="error_password">Ingrese su contraseña</string>
     <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
-    <string name="error_barrio">Selecione su barrio</string>
-    <string name="error_terminos">Debe aceptar los terminos y condiciones</string>
+    <string name="error_direccion">Ingrese su dirección</string>
+    <string name="error_terminos">Debe aceptar los términos y condiciones</string>
     <string name="registro_validado">Datos registrados</string>
 
-    <!-- Publicaciones -->
-
-    <string name="titulo_ejemplo">Título de publicación</string>
-    <string name="categoria_ejemplo">Categoría</string>
-    <string name="descripcion_ejemplo">Descripción de publicación</string>
-    <string name="barrio_ejemplo">Barrio</string>
-    <string name="propietario_ejemplo">Publicado por</string>
-    <string name="estado_ejemplo">Disponible</string>
-
-    <!-- Mis Publicaciones -->
-    <string name="titulo_mis_publicaciones">Mis publicación</string>
-    <string name="subtitulo_mis_publicaciones">Publicaciones que has compartido con tu comunidad</string>
-
-    <!-- Contenido main -->
+    <!-- INICIO Y CONTENIDO PRINCIPAL -->
     <string name="bienvenida">¡Bienvenido a VeciRed!</string>
     <string name="subtitulo_publicaciones">Descubre lo que tus vecinos comparten</string>
     <string name="crear_publicacion">Crear publicación</string>
 
-    <!-- Detalle publicacion -->
+    <!-- PUBLICACIONES: TEXTOS GENERALES -->
+    <string name="titulo_ejemplo">Título de publicación</string>
+    <string name="categoria_ejemplo">Categoría</string>
+    <string name="descripcion_ejemplo">Descripción de publicación</string>
+    <string name="ubicacion_publicacion">Ubicación de la publicación</string>
+    <string name="ejemplo_ubicacion_publicacion">Ej. Jr. Los Álamos 123, referencia cercana</string>
+    <string name="propietario_ejemplo">Publicado por</string>
+    <string name="estado_ejemplo">Disponible</string>
+
+    <!-- CREAR PUBLICACIÓN -->
+    <string name="titulo_crear_publicacion">Crear publicación</string>
+    <string name="subtitulo_crear_publicacion">Comparte un objeto o servicio con tus vecinos.</string>
+    <string name="hint_titulo_publicacion">Ingresa el título</string>
+    <string name="hint_descripcion_publicacion">Describe el objeto o servicio</string>
+    <string name="imagen_publicacion">Imagen de la publicación</string>
+    <string name="vista_previa_imagen">Vista previa de la imagen</string>
+    <string name="seleccionar_imagen">Seleccionar imagen</string>
+    <string name="btn_publicar">Publicar</string>
+
+    <!-- Validaciones y mensajes -->
+    <string name="error_titulo_publicacion">Ingresa el título</string>
+    <string name="error_descripcion_publicacion">Ingresa la descripción</string>
+    <string name="error_categoria_publicacion">Selecciona una categoría</string>
+    <string name="error_ubicacion">Ingrese la ubicación de la publicación</string>
+    <string name="error_sesion_publicacion">Debes iniciar sesión para publicar</string>
+    <string name="mensaje_publicacion_exitosa">Publicación registrada correctamente</string>
+    <string name="mensaje_error_publicacion">No se pudo registrar la publicación</string>
+
+    <!-- MIS PUBLICACIONES -->
+    <string name="titulo_mis_publicaciones">Mis publicaciones</string>
+    <string name="subtitulo_mis_publicaciones">Publicaciones que has compartido con tu comunidad</string>
+
+    <!-- DETALLE DE PUBLICACIÓN -->
     <string name="detalle_publicacion">Detalle de publicación</string>
+    <string name="detalle_categoria">Categoría: %1$s</string>
+    <string name="detalle_descripcion">Descripción: %1$s</string>
+    <string name="detalle_estado">Estado: %1$s</string>
+    <string name="detalle_ubicacion">Ubicación: %1$s</string>
+    <string name="detalle_propietario">Propietario: %1$s</string>
+
+    <!-- Acciones -->
     <string name="editar">Editar</string>
     <string name="eliminar">Eliminar</string>
     <string name="solicitar">Solicitar</string>
     <string name="volver">Volver</string>
 
-    <!-- Menu -->
-    <string name="menu_inicio">Inicio</string>
-    <string name="menu_perfil">Mi perfil</string>
-    <string name="menu_mis_publicaciones">Mis publicaiones</string>
-    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <!-- Eliminación -->
+    <string name="titulo_confirmar_eliminacion">Eliminar publicación</string>
+    <string name="mensaje_confirmar_eliminacion">¿Estás seguro de que deseas eliminar esta publicación?</string>
+    <string name="confirmar_eliminar">Sí, eliminar</string>
+    <string name="mensaje_publicacion_eliminada">Publicación eliminada correctamente</string>
 
-    <!-- Perfil -->
-    <string name="titulo_perfil">Mi perfil</string>
-    <string name="perfil_inicial">U</string>
-    <string name="perfil_nombre">Usuario VeciRed</string>
-    <string name="perfil_correo">usuario@vecired.com</string>
-    <string name="perfil_barrio">Barrio</string>
-    <string name="perfil_editar">Editar perfil</string>
-    <string name="perfil_seccion">Información personal</string>
-    <string name="perfil_descripcion">Bienvenido a VeciRed. Aquí podrás consultar tu información de usuario.</string>
-
-    <string name="perfil_sin_calificaciones">Sin calificaciones</string>
-    <string name="perfil_cantidad_valoraciones">0 valoraciones</string>
-
+    <!-- EDITAR PUBLICACIÓN -->
     <string name="editar_publicacion">Editar publicación</string>
     <string name="editar_titulo">Título</string>
     <string name="editar_descripcion">Descripción</string>
     <string name="editar_categoria">Categoría</string>
     <string name="editar_estado">Estado</string>
-    <string name="editar_barrio">Barrio</string>
+    <string name="editar_ubicacion">Ubicación</string>
+    <string name="hint_editar_ubicacion">Ingresa la ubicación de la publicación</string>
     <string name="guardar_cambios">Guardar cambios</string>
     <string name="cancelar">Cancelar</string>
 
-    <!-- Solicitudes -->
+    <!-- Validaciones y mensajes -->
+    <string name="error_publicacion_no_valida">Publicación no válida</string>
+    <string name="error_publicacion_no_encontrada">No se encontró la publicación</string>
+    <string name="error_estado_publicacion">Ingresa el estado de la publicación</string>
+    <string name="error_sesion_edicion">Debes iniciar sesión</string>
+    <string name="error_permiso_edicion">No tienes permiso para editar</string>
+    <string name="mensaje_publicacion_actualizada">Publicación actualizada correctamente</string>
+
+    <!-- SOLICITUDES -->
     <string name="enviar_solicitud">Enviar solicitud</string>
     <string name="tipo_solicitud">¿Qué deseas solicitar?</string>
     <string name="prestamo">Préstamo</string>
     <string name="intercambio">Intercambio</string>
     <string name="mensaje_propietario">Mensaje para el propietario</string>
-    <string name="mensaje_solicitud">Comunicate por si te interesa la publicación...</string>
-
+    <string name="mensaje_solicitud">Comunícate por si te interesa la publicación...</string>
     <string name="solicitudes_recibidas">Solicitudes recibidas</string>
     <string name="sin_solicitudes_recibidas">Todavía no has recibido solicitudes.</string>
-
     <string name="aceptar">Aceptar</string>
     <string name="rechazar">Rechazar</string>
-
     <string name="menu_solicitudes_recibidas">Solicitudes recibidas</string>
-
     <string name="publicacion_solicitud">Publicación:</string>
     <string name="mensaje_solicitud_">Mensaje:</string>
     <string name="fecha_solicitud">Fecha:</string>
     <string name="estado_solicitud">Estado:</string>
-
     <string name="mis_solicitudes">Mis solicitudes</string>
     <string name="sin_solicitudes_enviadas">Todavía no has enviado solicitudes.</string>
-
     <string name="menu_mis_solicitudes">Mis solicitudes</string>
-
     <string name="finalizar_solicitud">Finalizar solicitud</string>
 
-    <string name="calificar_usuario">Calificar usuario</string>
-
-    <!-- Mensajes -->
+    <!-- Validaciones -->
+    <string name="error_sesion_solicitud">Debes iniciar sesión para solicitar</string>
+    <string name="error_solicitud_propia">No puedes solicitar tu propia publicación</string>
+    <!-- MENSAJES Y CHAT -->
     <string name="mensaje_vacio">Escribe un mensaje</string>
-
     <string name="chat">Chat</string>
     <string name="enviar_mensaje">Enviar mensaje</string>
-
     <string name="mis_chats">Mis chats</string>
+    <string name="error_sesion_chat">Debes iniciar sesión para enviar mensajes</string>
 
-    <!-- Valoracion -->
+    <!-- VALORACIONES -->
     <string name="titulo_valoracion">Calificar usuario</string>
+    <string name="calificar_usuario">Calificar usuario</string>
     <string name="mensaje_valoracion">¿Cómo fue tu experiencia con este usuario?</string>
     <string name="comentario_valoracion">Escribe un comentario (opcional)</string>
     <string name="guardar_valoracion">Guardar valoración</string>
-
     <string name="valoracion_sin_comentario">Sin comentario escrito.</string>
 
+    <!-- PERFIL -->
+    <string name="titulo_perfil">Mi perfil</string>
+    <string name="perfil_inicial">U</string>
+    <string name="perfil_nombre">Usuario VeciRed</string>
+    <string name="perfil_correo">usuario@vecired.com</string>
+    <string name="perfil_direccion">Dirección</string>
+    <string name="perfil_editar">Editar perfil</string>
+    <string name="perfil_seccion">Información personal</string>
+    <string name="perfil_descripcion">Bienvenido a VeciRed. Aquí podrás consultar tu información de usuario.</string>
+    <string name="perfil_sin_calificaciones">Sin calificaciones</string>
+    <string name="perfil_cantidad_valoraciones">0 valoraciones</string>
     <string name="perfil_opiniones">Opiniones recibidas</string>
     <string name="perfil_sin_opiniones">Todavía no tienes opiniones.</string>
+
+
+    <!-- Perfil: validaciones y mensajes -->
+    <string name="perfil_direccion_formato">Dirección: %1$s</string>
+    <string name="error_sesion_perfil">No hay usuario con sesión iniciada</string>
+    <string name="error_campos_perfil">Completa todos los campos</string>
+    <string name="mensaje_perfil_actualizado">Perfil actualizado correctamente</string>
+    <string name="error_actualizar_perfil">No se pudo actualizar. Verifica el correo.</string>
+
+    <plurals name="cantidad_valoraciones">
+        <item quantity="one">%d valoración</item>
+        <item quantity="other">%d valoraciones</item>
+    </plurals>
+
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_mis_publicaciones">Mis publicaciones</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
 
 </resources>

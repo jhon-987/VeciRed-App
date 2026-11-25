@@ -14,25 +14,11 @@ public class Publicacion {
     private String descripcion;
     private String categoria;
     private String estado;
-    private String barrio;
+    private String ubicacion;
     private String propietario;
     private int propietarioId;
 
     public Publicacion() {
-    }
-
-    @Ignore
-    public Publicacion(int id, String titulo, String descripcion,
-                       String categoria, String estado,
-                       String barrio, String propietario, int propietarioId) {
-        this.id = id;
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.categoria = categoria;
-        this.estado = estado;
-        this.barrio = barrio;
-        this.propietario = propietario;
-        this.propietarioId = propietarioId;
     }
 
     public int getId() {
@@ -75,12 +61,12 @@ public class Publicacion {
         this.estado = estado;
     }
 
-    public String getBarrio() {
-        return barrio;
+    public String getUbicacion() {
+        return ubicacion;
     }
 
-    public void setBarrio(String barrio) {
-        this.barrio = barrio;
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
     public String getPropietario() {

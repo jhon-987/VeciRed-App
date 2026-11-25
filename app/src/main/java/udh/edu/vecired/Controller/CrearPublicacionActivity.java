@@ -30,7 +30,7 @@ import udh.edu.vecired.R;
 
 public class CrearPublicacionActivity extends AppCompatActivity {
 
-    private EditText etTitulo, etDescripcion, etBarrio;
+    private EditText etTitulo, etDescripcion, etUbicacion;
     private Spinner spCategoria;
     private ImageView ivImagen;
     private Uri imagenSeleccionada;
@@ -52,14 +52,13 @@ public class CrearPublicacionActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
         database = AppDatabase.getDatabase(this);
-
         usuarioController = new UsuarioController(this);
 
         etTitulo = findViewById(R.id.etTituloPublicacion);
         etDescripcion = findViewById(R.id.etDescripcionPublicacion);
-        etBarrio = findViewById(R.id.etBarrioPublicacion);
+        etUbicacion = findViewById(R.id.etUbicacionPublicacion);
+
         spCategoria = findViewById(R.id.spCategoriaPublicacion);
         ivImagen = findViewById(R.id.ivImagenPublicacion);
 
@@ -67,17 +66,16 @@ public class CrearPublicacionActivity extends AppCompatActivity {
         btnPublicar = findViewById(R.id.btnPublicar);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
+                this, android.R.layout.simple_spinner_item,
                 CategoriasAdapter.obtenerCategorias()
         );
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
         spCategoria.setAdapter(adapter);
 
         selectorImagen = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                resultado -> {
+                new ActivityResultContracts.StartActivityForResult(), resultado -> {
                     if (resultado.getResultCode() == Activity.RESULT_OK
                             && resultado.getData() != null) {
 
@@ -90,6 +88,7 @@ public class CrearPublicacionActivity extends AppCompatActivity {
         btnSeleccionarImagen.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.setType("image/*");
+
             selectorImagen.launch(intent);
         });
 
@@ -100,50 +99,65 @@ public class CrearPublicacionActivity extends AppCompatActivity {
 
         String titulo = etTitulo.getText().toString().trim();
         String descripcion = etDescripcion.getText().toString().trim();
-        String barrio = etBarrio.getText().toString().trim();
-        String categoria = spCategoria.getSelectedItem().toString();
+        String ubicacion = etUbicacion.getText().toString().trim();
 
-        if (titulo.isEmpty() || descripcion.isEmpty() || barrio.isEmpty()) {
-            Toast.makeText(this,
-                    "Completa todos los campos",
-                    Toast.LENGTH_SHORT).show();
+        if (titulo.isEmpty()) {
+            etTitulo.setError(getString(R.string.error_titulo_publicacion));
+            etTitulo.requestFocus();
+            return;
+        }
+
+        if (descripcion.isEmpty()) {
+            etDescripcion.setError(getString(R.string.error_descripcion_publicacion));
+            etDescripcion.requestFocus();
+            return;
+        }
+
+        if (ubicacion.isEmpty()) {
+            etUbicacion.setError(getString(R.string.error_ubicacion));
+            etUbicacion.requestFocus();
             return;
         }
 
         if (spCategoria.getSelectedItemPosition() == 0) {
-            Toast.makeText(this,
-                    "Selecciona una categoría",
+            Toast.makeText(this, getString(R.string.error_categoria_publicacion),
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
+        String categoria = spCategoria.getSelectedItem().toString();
         Usuario usuario = usuarioController.obtenerUsuarioActual();
 
         if (usuario == null) {
-            Toast.makeText(this, "Debe iniciar sesion para publicar",
+            Toast.makeText(this, getString(R.string.error_sesion_publicacion),
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Publicacion nuevaPublicacion = new Publicacion(
-                0,
-                titulo,
-                descripcion,
-                categoria,
-                "Disponnible",
-                barrio,
-                usuario.getNombre(),
-                usuario.getId()
+        Publicacion nuevaPublicacion = new Publicacion();
 
-        );
+        nuevaPublicacion.setTitulo(titulo);
+        nuevaPublicacion.setDescripcion(descripcion);
+        nuevaPublicacion.setCategoria(categoria);
+        nuevaPublicacion.setEstado(getString(R.string.estado_ejemplo));
+        nuevaPublicacion.setUbicacion(ubicacion);
+        nuevaPublicacion.setPropietario(usuario.getNombre());
+        nuevaPublicacion.setPropietarioId(usuario.getId());
+
         executor.execute(() -> {
             database.publicacionDao().insertar(nuevaPublicacion);
 
             runOnUiThread(() -> {
-                Toast.makeText(this, "Publicacion creada",
+
+                Toast.makeText(this, getString(R.string.mensaje_publicacion_exitosa),
                         Toast.LENGTH_LONG).show();
                 finish();
             });
         });
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 }

@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Controller.EditarPublicacionActivity"
-    android:background="@color/fondo">
+    android:background="@color/fondo"
+    tools:context=".Controller.EditarPublicacionActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,7 +16,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Editar publicación"
+            android:text="@string/editar_publicacion"
             android:textColor="@color/verde_principal"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -42,9 +41,7 @@
         <Spinner
             android:id="@+id/spEditarCategoria"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/editar_categoria"
-            android:inputType="textCapSentences" />
+            android:layout_height="wrap_content" />
 
         <EditText
             android:id="@+id/etEditarEstado"
@@ -54,11 +51,11 @@
             android:inputType="textCapSentences" />
 
         <EditText
-            android:id="@+id/etEditarBarrio"
+            android:id="@+id/etEditarUbicacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/editar_barrio"
-            android:inputType="textCapSentences" />
+            android:hint="@string/hint_editar_ubicacion"
+            android:inputType="textCapSentences|textPostalAddress" />
 
         <Button
             android:id="@+id/btnGuardarCambios"

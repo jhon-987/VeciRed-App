@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Controller.DetallePublicacionActivity"
-    android:background="@color/fondo">
+    android:background="@color/fondo"
+    tools:context=".Controller.DetallePublicacionActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -54,7 +53,7 @@
             android:paddingBottom="12dp" />
 
         <TextView
-            android:id="@+id/tvDetalleBarrio"
+            android:id="@+id/tvDetalleUbicacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
@@ -97,6 +96,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/enviar_mensaje"
+            android:textAllCaps="false"
             android:backgroundTint="#198754"
             android:textColor="#FFFFFF" />
 
@@ -105,6 +105,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/volver"
+            android:textAllCaps="false"
             android:backgroundTint="@color/verde_principal" />
 
     </LinearLayout>

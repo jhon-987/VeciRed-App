@@ -24,15 +24,12 @@ import udh.edu.vecired.R;
 
 public class EditarPublicacionActivity extends AppCompatActivity {
 
-    private EditText etTitulo, etDescripcion;
-    private EditText etEstado, etBarrio;
-
+    private EditText etTitulo, etDescripcion, etEstado, etUbicacion;
     private Spinner spCategoria;
 
     private Button btnGuardarCambios, btnCancelarEdicion;
 
     private int idPublicacion;
-
     private AppDatabase database;
 
     private final ExecutorService executor =
@@ -50,14 +47,13 @@ public class EditarPublicacionActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
         usuarioController = new UsuarioController(this);
 
         etTitulo = findViewById(R.id.etEditarTitulo);
         etDescripcion = findViewById(R.id.etEditarDescripcion);
         spCategoria = findViewById(R.id.spEditarCategoria);
         etEstado = findViewById(R.id.etEditarEstado);
-        etBarrio = findViewById(R.id.etEditarBarrio);
+        etUbicacion = findViewById(R.id.etEditarUbicacion);
 
         btnGuardarCambios = findViewById(R.id.btnGuardarCambios);
         btnCancelarEdicion = findViewById(R.id.btnCancelarEdicion);
@@ -65,47 +61,36 @@ public class EditarPublicacionActivity extends AppCompatActivity {
         idPublicacion = getIntent().getIntExtra("idPublicacion", -1);
 
         database = AppDatabase.getDatabase(this);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                CategoriasAdapter.obtenerCategorias()
-        );
 
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, CategoriasAdapter.obtenerCategorias());
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
         spCategoria.setAdapter(adapter);
 
         cargarPublicacion();
 
-        btnCancelarEdicion.setOnClickListener(v -> {
-            finish();
-        });
+        btnCancelarEdicion.setOnClickListener(v -> finish());
 
-        btnGuardarCambios.setOnClickListener(v -> {
-            guardarCambios();
-        });
+        btnGuardarCambios.setOnClickListener(v -> guardarCambios());
     }
 
     private void cargarPublicacion() {
 
         if (idPublicacion == -1) {
-            Toast.makeText(this, "Publicación no válida",
+            Toast.makeText(this, getString(R.string.error_publicacion_no_valida),
                     Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
         executor.execute(() -> {
-
-            Publicacion publicacion = database.publicacionDao()
-                    .buscarPorId(idPublicacion);
-
+            Publicacion publicacion = database.publicacionDao().buscarPorId(idPublicacion);
             runOnUiThread(() -> {
 
                 if (publicacion == null) {
-                    Toast.makeText(this, "No se encontró la publicación",
+                    Toast.makeText(this, getString(R.string.error_publicacion_no_encontrada),
                             Toast.LENGTH_SHORT).show();
                     finish();
                     return;
@@ -113,8 +98,8 @@ public class EditarPublicacionActivity extends AppCompatActivity {
 
                 etTitulo.setText(publicacion.getTitulo());
                 etDescripcion.setText(publicacion.getDescripcion());
-                ArrayAdapter<String> adapter =
-                        (ArrayAdapter<String>) spCategoria.getAdapter();
+
+                ArrayAdapter<String> adapter = (ArrayAdapter<String>) spCategoria.getAdapter();
 
                 int posicion = adapter.getPosition(publicacion.getCategoria());
 
@@ -125,7 +110,7 @@ public class EditarPublicacionActivity extends AppCompatActivity {
 
                 spCategoria.setSelection(posicion);
                 etEstado.setText(publicacion.getEstado());
-                etBarrio.setText(publicacion.getBarrio());
+                etUbicacion.setText(publicacion.getUbicacion());
             });
         });
     }
@@ -134,43 +119,54 @@ public class EditarPublicacionActivity extends AppCompatActivity {
 
         String titulo = etTitulo.getText().toString().trim();
         String descripcion = etDescripcion.getText().toString().trim();
+        String estado = etEstado.getText().toString().trim();
+        String ubicacion = etUbicacion.getText().toString().trim();
+
+        if (titulo.isEmpty()) {
+            etTitulo.setError(getString(R.string.error_titulo_publicacion));
+            etTitulo.requestFocus();
+            return;
+        }
+
+        if (descripcion.isEmpty()) {
+            etDescripcion.setError(getString(R.string.error_descripcion_publicacion));
+            etDescripcion.requestFocus();
+            return;
+        }
+
         if (spCategoria.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Selecciona una categoría",
+            Toast.makeText(this, getString(R.string.error_categoria_publicacion),
                     Toast.LENGTH_SHORT).show();
             return;
         }
+
         String categoria = spCategoria.getSelectedItem().toString();
-        String estado = etEstado.getText().toString().trim();
-        String barrio = etBarrio.getText().toString().trim();
+        if (estado.isEmpty()) {
+            etEstado.setError(getString(R.string.error_estado_publicacion));
+            etEstado.requestFocus();
+            return;
+        }
 
-        if (titulo.isEmpty() || descripcion.isEmpty()
-                || categoria.isEmpty() || estado.isEmpty()
-                || barrio.isEmpty()) {
-
-            Toast.makeText(this, "Completa todos los campos",
-                    Toast.LENGTH_SHORT).show();
+        if (ubicacion.isEmpty()) {
+            etUbicacion.setError(getString(R.string.error_ubicacion));
+            etUbicacion.requestFocus();
             return;
         }
 
         Usuario usuario = usuarioController.obtenerUsuarioActual();
-
         if (usuario == null) {
-            Toast.makeText(this, "Debes iniciar sesión",
+            Toast.makeText(this, getString(R.string.error_sesion_edicion),
                     Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
         executor.execute(() -> {
+            Publicacion publicacion = database.publicacionDao().buscarPorId(idPublicacion);
 
-            Publicacion publicacion = database.publicacionDao()
-                    .buscarPorId(idPublicacion);
-
-            if (publicacion == null ||
-                    publicacion.getPropietarioId() != usuario.getId()) {
-
+            if (publicacion == null || publicacion.getPropietarioId() != usuario.getId()) {
                 runOnUiThread(() -> {
-                    Toast.makeText(this, "No tienes permiso para editar",
+                    Toast.makeText(this, getString(R.string.error_permiso_edicion),
                             Toast.LENGTH_SHORT).show();
                     finish();
                 });
@@ -181,15 +177,21 @@ public class EditarPublicacionActivity extends AppCompatActivity {
             publicacion.setDescripcion(descripcion);
             publicacion.setCategoria(categoria);
             publicacion.setEstado(estado);
-            publicacion.setBarrio(barrio);
+            publicacion.setUbicacion(ubicacion);
 
             database.publicacionDao().actualizar(publicacion);
 
             runOnUiThread(() -> {
-                Toast.makeText(this, "Publicación actualizada",
+                Toast.makeText(this, getString(R.string.mensaje_publicacion_actualizada),
                         Toast.LENGTH_SHORT).show();
                 finish();
             });
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 }

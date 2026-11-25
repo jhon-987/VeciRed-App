@@ -24,15 +24,12 @@ import udh.edu.vecired.R;
 
 public class DetallePublicacionActivity extends AppCompatActivity {
 
-    private TextView tvTitulo;
-    private TextView tvCategoria, tvDescripcion, tvEstado, tvBarrio, tvPropietario;
+    private TextView tvTitulo, tvCategoria, tvDescripcion, tvEstado, tvUbicacion, tvPropietario;
     private Button btnVolver, btnEditar, btnEliminar, btnSolicitar, btnAbrirChat;
     private UsuarioController usuarioController;
+    private AppDatabase database;
     private int idPublicacion;
     private int propietarioId;
-
-    private AppDatabase database;
-
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override
@@ -50,7 +47,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         tvCategoria = findViewById(R.id.tvDetalleCategoria);
         tvDescripcion = findViewById(R.id.tvDetalleDescripcion);
         tvEstado = findViewById(R.id.tvDetalleEstado);
-        tvBarrio = findViewById(R.id.tvDetalleBarrio);
+        tvUbicacion = findViewById(R.id.tvDetalleUbicacion);
         tvPropietario = findViewById(R.id.tvDetallePropietario);
         btnVolver = findViewById(R.id.btnVolver);
         btnEditar = findViewById(R.id.btnEditar);
@@ -65,6 +62,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         propietarioId = getIntent().getIntExtra("propietarioId", -1);
 
         Usuario usuario = usuarioController.obtenerUsuarioActual();
+
         if (usuario != null && usuario.getId() == propietarioId) {
             btnEditar.setVisibility(View.VISIBLE);
             btnEliminar.setVisibility(View.VISIBLE);
@@ -77,34 +75,26 @@ public class DetallePublicacionActivity extends AppCompatActivity {
             btnAbrirChat.setVisibility(View.VISIBLE);
         }
 
-        String titulo = getIntent().getStringExtra("titulo");
-        String categoria = getIntent().getStringExtra("categoria");
-        String descripcion = getIntent().getStringExtra("descripcion");
-        String estado = getIntent().getStringExtra("estado");
-        String barrio = getIntent().getStringExtra("barrio");
-        String propietario = getIntent().getStringExtra("propietario");
-
-        tvTitulo.setText(titulo);
-        tvCategoria.setText("Categoría: " + categoria);
-        tvDescripcion.setText("Descripción: " + descripcion);
-        tvEstado.setText("Estado: " + estado);
-        tvBarrio.setText("Barrio: " + barrio);
-        tvPropietario.setText("Propietario: " + propietario);
-
         btnVolver.setOnClickListener(v -> finish());
 
         btnSolicitar.setOnClickListener(v -> {
-            Usuario usuarioAtual = usuarioController.obtenerUsuarioActual();
-            if (usuarioAtual == null) {
-                Toast.makeText(this, "Debes inciar sesion para solicitar", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (usuarioAtual.getId() == propietarioId) {
-                Toast.makeText(this, "No puedes solicitar tu propia publicacion", Toast.LENGTH_SHORT).show();
+
+            Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
+
+            if (usuarioActual == null) {
+                Toast.makeText(this, R.string.error_sesion_solicitud, Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Intent intent = new Intent(DetallePublicacionActivity.this, EnviarSolicitudActivity.class);
+            if (usuarioActual.getId() == propietarioId) {
+                Toast.makeText(this, R.string.error_solicitud_propia, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Intent intent = new Intent(
+                    DetallePublicacionActivity.this,
+                    EnviarSolicitudActivity.class
+            );
 
             intent.putExtra("publicacionId", idPublicacion);
             intent.putExtra("propietarioId", propietarioId);
@@ -113,18 +103,17 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         });
 
         btnAbrirChat.setOnClickListener(v -> {
-
             Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
 
             if (usuarioActual == null) {
-                Toast.makeText(this,
-                        "Debes iniciar sesión para enviar mensajes",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.error_sesion_chat, Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Intent intent = new Intent(DetallePublicacionActivity.this,
-                    ChatActivity.class);
+            Intent intent = new Intent(
+                    DetallePublicacionActivity.this,
+                    ChatActivity.class
+            );
 
             intent.putExtra("receptorId", propietarioId);
             intent.putExtra("nombreUsuario", getIntent().getStringExtra("propietario"));
@@ -133,26 +122,22 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         });
 
         btnEliminar.setOnClickListener(v -> {
-            if (propietarioId == usuarioController.obtenerUsuarioActual().getId()) {
+            Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
+            if (usuarioActual != null && usuarioActual.getId() == propietarioId) {
                 eliminarPublicacion();
             }
         });
 
         btnEditar.setOnClickListener(v -> {
+            Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
 
-            Usuario usuarioActual =
-                    usuarioController.obtenerUsuarioActual();
-
-            if (usuarioActual != null &&
-                    usuarioActual.getId() == propietarioId) {
-
+            if (usuarioActual != null && usuarioActual.getId() == propietarioId) {
                 Intent intent = new Intent(
                         DetallePublicacionActivity.this,
                         EditarPublicacionActivity.class
                 );
 
                 intent.putExtra("idPublicacion", idPublicacion);
-
                 startActivity(intent);
             }
         });
@@ -164,41 +149,85 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         cargarDetalle();
     }
 
-    public void cargarDetalle() {
+    private void cargarDetalle() {
+        if (idPublicacion == -1) {
+            finish();
+            return;
+        }
+
         executor.execute(() -> {
             Publicacion publicacion = database.publicacionDao().buscarPorId(idPublicacion);
 
             runOnUiThread(() -> {
                 if (publicacion == null) {
+                    Toast.makeText(this, R.string.error_publicacion_no_encontrada,
+                            Toast.LENGTH_SHORT).show();
                     finish();
                     return;
                 }
 
                 tvTitulo.setText(publicacion.getTitulo());
-                tvCategoria.setText("Categoría: " + publicacion.getCategoria());
-                tvDescripcion.setText("Descripción: " + publicacion.getDescripcion());
-                tvEstado.setText("Estado: " + publicacion.getEstado());
-                tvBarrio.setText("Barrio: " + publicacion.getBarrio());
-                tvPropietario.setText("Propietario: " + publicacion.getPropietario());
+
+                tvCategoria.setText(getString(
+                        R.string.detalle_categoria, publicacion.getCategoria()
+                ));
+
+                tvDescripcion.setText(getString(
+                        R.string.detalle_descripcion, publicacion.getDescripcion()
+                ));
+
+                tvEstado.setText(getString(
+                        R.string.detalle_estado, publicacion.getEstado()
+                ));
+
+                tvUbicacion.setText(getString(
+                        R.string.detalle_ubicacion, publicacion.getUbicacion()
+                ));
+
+                tvPropietario.setText(getString(
+                        R.string.detalle_propietario, publicacion.getPropietario()
+                ));
             });
         });
     }
 
     private void eliminarPublicacion() {
-        new AlertDialog.Builder(this).setTitle("Eliminar publicacion")
-                .setMessage("¿Estás seguro de que deseas eliminar esta publicación?")
-                .setPositiveButton("Si, eliminar", (dialog, which) -> {
-                    executor.execute(() -> {
-                        database.publicacionDao().eliminar(database.publicacionDao().buscarPorId(idPublicacion));
 
-                        runOnUiThread(() -> {
-                            Toast.makeText(this,
-                                    "Publicacion eliminada",
-                                    Toast.LENGTH_SHORT).show();
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.titulo_confirmar_eliminacion)
+                .setMessage(R.string.mensaje_confirmar_eliminacion)
+                .setPositiveButton(R.string.confirmar_eliminar,
+                        (dialog, which) -> {
 
-                            finish();
-                        });
-                    });
-                }).setNegativeButton("Cancelar", null).show();
+                            executor.execute(() -> {
+                                Publicacion publicacion = database.publicacionDao()
+                                        .buscarPorId(idPublicacion);
+                                if (publicacion == null) {
+                                    runOnUiThread(() -> {
+                                        Toast.makeText(this,
+                                                R.string.error_publicacion_no_encontrada,
+                                                Toast.LENGTH_SHORT).show();
+                                        finish();
+                                    });
+                                    return;
+                                }
+
+                                database.publicacionDao().eliminar(publicacion);
+
+                                runOnUiThread(() -> {
+                                    Toast.makeText(this,
+                                            R.string.mensaje_publicacion_eliminada,
+                                            Toast.LENGTH_SHORT).show();
+                                    finish();
+                                });
+                            });
+                        })
+                .setNegativeButton(R.string.cancelar, null)
+                .show();
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 }

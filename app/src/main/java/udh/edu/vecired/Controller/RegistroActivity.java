@@ -1,14 +1,10 @@
 package udh.edu.vecired.Controller;
 
-import static android.app.ProgressDialog.show;
-
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,8 +18,7 @@ import udh.edu.vecired.R;
 
 public class RegistroActivity extends AppCompatActivity {
 
-    EditText etNombre, etCorreo, etPassword;
-    Spinner spBarrio;
+    EditText etNombre, etCorreo, etPassword, etDireccion;
     CheckBox cbTerminos;
     Button btnRegistrar, btnVolverLogin;
 
@@ -44,7 +39,7 @@ public class RegistroActivity extends AppCompatActivity {
         etNombre = findViewById(R.id.etNombre);
         etCorreo = findViewById(R.id.etCorreo);
         etPassword = findViewById(R.id.etPassword);
-        spBarrio = findViewById(R.id.spBarrio);
+        etDireccion = findViewById(R.id.etDireccion);
         cbTerminos = findViewById(R.id.cbTerminos);
         btnRegistrar = findViewById(R.id.btnRegistrar);
         btnVolverLogin = findViewById(R.id.btnVolverLogin);
@@ -59,6 +54,7 @@ public class RegistroActivity extends AppCompatActivity {
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
         String password = etPassword.getText().toString();
+        String direccion = etDireccion.getText().toString().trim();
 
         if (nombre.isEmpty()){
             etNombre.setError(getString(R.string.error_nombre));
@@ -90,9 +86,9 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
-        if (spBarrio.getSelectedItemPosition() == 0){
-            Toast.makeText(this,
-                    R.string.error_barrio, Toast.LENGTH_SHORT).show();
+        if (direccion.isEmpty()) {
+            etDireccion.setError(getString(R.string.error_direccion));
+            etDireccion.requestFocus();
             return;
         }
 
@@ -102,24 +98,17 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
-        String barrio = spBarrio.getSelectedItem().toString();
-
-        Usuario usuario = new Usuario(nombre, correo, password, barrio);
+        Usuario usuario = new Usuario(nombre, correo, password, direccion);
 
         usuarioController.registrarUsuario(usuario,resultado -> {
 
             if (resultado) {
-
-                Toast.makeText(this,
-                        "Registro exitoso. Ahora inicia sesión.",
+                Toast.makeText(this, R.string.registro_exitoso,
                         Toast.LENGTH_LONG).show();
-
                 finish();
 
             } else {
-
-                Toast.makeText(this,
-                        "Este correo ya está registrado.",
+                Toast.makeText(this, R.string.error_correo_registrado,
                         Toast.LENGTH_SHORT).show();
             }
         });

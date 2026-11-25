@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -18,7 +17,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Crear publicación"
+            android:text="@string/titulo_crear_publicacion"
             android:textColor="#198754"
             android:textSize="25sp"
             android:textStyle="bold"
@@ -27,7 +26,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Comparte un objeto o servicio con tus vecinos."
+            android:text="@string/subtitulo_crear_publicacion"
             android:textColor="#666666"
             android:textSize="14sp"
             android:layout_marginBottom="22dp" />
@@ -35,21 +34,21 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Título"
+            android:text="@string/editar_titulo"
             android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etTituloPublicacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Ej. Taladro eléctrico"
+            android:hint="@string/hint_titulo_publicacion"
             android:inputType="textCapSentences"
             android:layout_marginBottom="14dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Descripción"
+            android:text="@string/editar_descripcion"
             android:textStyle="bold" />
 
         <EditText
@@ -57,14 +56,14 @@
             android:layout_width="match_parent"
             android:layout_height="110dp"
             android:gravity="top"
-            android:hint="Describe el objeto o servicio..."
+            android:hint="@string/hint_descripcion_publicacion"
             android:inputType="textMultiLine|textCapSentences"
             android:layout_marginBottom="14dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Categoría"
+            android:text="@string/editar_categoria"
             android:textStyle="bold" />
 
         <Spinner
@@ -76,21 +75,21 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Barrio o zona"
+            android:text="@string/ubicacion_publicacion"
             android:textStyle="bold" />
 
         <EditText
-            android:id="@+id/etBarrioPublicacion"
+            android:id="@+id/etUbicacionPublicacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Ej. Zona Centro"
-            android:inputType="textCapWords"
+            android:hint="@string/ejemplo_ubicacion_publicacion"
+            android:inputType="textPostalAddress|textCapSentences"
             android:layout_marginBottom="18dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Imagen de la publicación"
+            android:text="@string/imagen_publicacion"
             android:textStyle="bold" />
 
         <ImageView
@@ -98,7 +97,7 @@
             android:layout_width="match_parent"
             android:layout_height="180dp"
             android:background="#E4EDE7"
-            android:contentDescription="Vista previa de la imagen"
+            android:contentDescription="@string/vista_previa_imagen"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_camera"
             android:layout_marginTop="8dp" />
@@ -107,7 +106,7 @@
             android:id="@+id/btnSeleccionarImagen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Seleccionar imagen"
+            android:text="@string/seleccionar_imagen"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="20dp" />
 
@@ -115,11 +114,10 @@
             android:id="@+id/btnPublicar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Publicar"
+            android:text="@string/btn_publicar"
             android:backgroundTint="#198754"
             android:textColor="#FFFFFF" />
 
     </LinearLayout>
-
 
 </ScrollView>

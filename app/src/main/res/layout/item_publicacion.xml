@@ -36,10 +36,10 @@
         android:layout_marginTop="8dp" />
 
     <TextView
-        android:id="@+id/tvBarrio"
+        android:id="@+id/tvUbicacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/barrio_ejemplo"
+        android:text="@string/ubicacion_publicacion"
         android:textColor="@color/gris_texto"
         android:textSize="13sp"
         android:layout_marginTop="8dp" />

@@ -58,19 +58,14 @@
             android:inputType="textPassword"
             android:layout_marginBottom="16dp"/>
 
-        <TextView
+        <EditText
+            android:id="@+id/etDireccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/barrio"
-            android:textColor="@color/negro"
-            android:textSize="16sp"
-            android:layout_marginBottom="8dp"/>
-
-        <Spinner
-            android:id="@+id/spBarrio"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:entries="@array/barrios"
+            android:hint="@string/direccion"
+            android:inputType="textPostalAddress|textCapSentences"
+            android:minLines="2"
+            android:gravity="top|start"
             android:layout_marginBottom="16dp"/>
 
         <CheckBox
