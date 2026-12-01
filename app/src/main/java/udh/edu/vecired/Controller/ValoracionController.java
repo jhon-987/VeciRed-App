@@ -45,12 +45,10 @@ public class ValoracionController {
                     && valoracion.getCalificacion() >= 1
                     && valoracion.getCalificacion() <= 5) {
 
-                List<Solicitud> solicitudes =
-                        solicitudDao.obtenerPorId(valoracion.getSolicitudId());
+                Solicitud solicitud =
+                        solicitudDao.obtenerSolicitudPorId(valoracion.getSolicitudId());
 
-                if (solicitudes != null && !solicitudes.isEmpty()) {
-
-                    Solicitud solicitud = solicitudes.get(0);
+                if (solicitud != null) {
 
                     boolean completada = "COMPLETADA".equals(solicitud.getEstado());
 
@@ -64,12 +62,12 @@ public class ValoracionController {
                                     == solicitud.getSolicitanteId());
 
                     Valoracion existente =
-                            valoracionDao.obtenerPorSolicitudYValorador(valoracion.getSolicitudId(),
+                            valoracionDao.obtenerPorSolicitudYValorador(
+                                    valoracion.getSolicitudId(),
                                     valoracion.getUsuarioValoradorId()
                             );
 
                     if (completada && participantesValidos && existente == null) {
-
                         valoracionDao.insertar(valoracion);
                         resultado = true;
                     }

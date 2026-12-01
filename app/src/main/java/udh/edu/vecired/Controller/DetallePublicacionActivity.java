@@ -2,9 +2,11 @@ package udh.edu.vecired.Controller;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,6 +27,7 @@ import udh.edu.vecired.R;
 public class DetallePublicacionActivity extends AppCompatActivity {
 
     private TextView tvTitulo, tvCategoria, tvDescripcion, tvEstado, tvUbicacion, tvPropietario;
+    private ImageView ivDetalleImagen;
     private Button btnVolver, btnEditar, btnEliminar, btnSolicitar, btnAbrirChat;
     private UsuarioController usuarioController;
     private AppDatabase database;
@@ -49,6 +52,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         tvEstado = findViewById(R.id.tvDetalleEstado);
         tvUbicacion = findViewById(R.id.tvDetalleUbicacion);
         tvPropietario = findViewById(R.id.tvDetallePropietario);
+        ivDetalleImagen = findViewById(R.id.ivDetalleImagen);
         btnVolver = findViewById(R.id.btnVolver);
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
@@ -61,19 +65,10 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         idPublicacion = getIntent().getIntExtra("idPublicacion", -1);
         propietarioId = getIntent().getIntExtra("propietarioId", -1);
 
-        Usuario usuario = usuarioController.obtenerUsuarioActual();
-
-        if (usuario != null && usuario.getId() == propietarioId) {
-            btnEditar.setVisibility(View.VISIBLE);
-            btnEliminar.setVisibility(View.VISIBLE);
-            btnSolicitar.setVisibility(View.GONE);
-            btnAbrirChat.setVisibility(View.GONE);
-        } else {
-            btnEditar.setVisibility(View.GONE);
-            btnEliminar.setVisibility(View.GONE);
-            btnSolicitar.setVisibility(View.VISIBLE);
-            btnAbrirChat.setVisibility(View.VISIBLE);
-        }
+        btnEditar.setVisibility(View.GONE);
+        btnEliminar.setVisibility(View.GONE);
+        btnSolicitar.setVisibility(View.GONE);
+        btnAbrirChat.setVisibility(View.GONE);
 
         btnVolver.setOnClickListener(v -> finish());
 
@@ -107,6 +102,10 @@ public class DetallePublicacionActivity extends AppCompatActivity {
 
             if (usuarioActual == null) {
                 Toast.makeText(this, R.string.error_sesion_chat, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (usuarioActual.getId() == propietarioId) {
                 return;
             }
 
@@ -150,7 +149,7 @@ public class DetallePublicacionActivity extends AppCompatActivity {
     }
 
     private void cargarDetalle() {
-        if (idPublicacion == -1) {
+        if (idPublicacion <= 0) {
             finish();
             return;
         }
@@ -165,6 +164,33 @@ public class DetallePublicacionActivity extends AppCompatActivity {
                     finish();
                     return;
                 }
+
+                propietarioId = publicacion.getPropietarioId();
+
+                String imagenUri = publicacion.getImagenUri();
+
+                if (imagenUri != null && !imagenUri.isEmpty()) {
+                    ivDetalleImagen.setVisibility(View.VISIBLE);
+                    ivDetalleImagen.setImageURI(Uri.parse(imagenUri));
+                } else {
+                    ivDetalleImagen.setVisibility(View.GONE);
+                }
+
+                Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
+
+                boolean esPropietario = usuarioActual != null
+                        && usuarioActual.getId() == propietarioId;
+
+                btnEditar.setVisibility(esPropietario ? View.VISIBLE : View.GONE);
+                btnEliminar.setVisibility(esPropietario ? View.VISIBLE : View.GONE);
+
+                btnAbrirChat.setVisibility(esPropietario ? View.GONE : View.VISIBLE);
+
+                boolean disponible = "Disponible".equals(publicacion.getEstado());
+
+                btnSolicitar.setVisibility(
+                        !esPropietario && disponible ? View.VISIBLE : View.GONE
+                );
 
                 tvTitulo.setText(publicacion.getTitulo());
 
@@ -206,6 +232,19 @@ public class DetallePublicacionActivity extends AppCompatActivity {
                                     runOnUiThread(() -> {
                                         Toast.makeText(this,
                                                 R.string.error_publicacion_no_encontrada,
+                                                Toast.LENGTH_SHORT).show();
+                                        finish();
+                                    });
+                                    return;
+                                }
+
+                                Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
+
+                                if (usuarioActual == null
+                                        || publicacion.getPropietarioId() != usuarioActual.getId()) {
+
+                                    runOnUiThread(() -> {
+                                        Toast.makeText(this, R.string.error_permiso_edicion,
                                                 Toast.LENGTH_SHORT).show();
                                         finish();
                                     });

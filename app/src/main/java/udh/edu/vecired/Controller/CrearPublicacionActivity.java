@@ -79,8 +79,29 @@ public class CrearPublicacionActivity extends AppCompatActivity {
                     if (resultado.getResultCode() == Activity.RESULT_OK
                             && resultado.getData() != null) {
 
-                        imagenSeleccionada = resultado.getData().getData();
-                        ivImagen.setImageURI(imagenSeleccionada);
+                        Intent data = resultado.getData();
+                        imagenSeleccionada = data.getData();
+
+                        if (imagenSeleccionada != null) {
+                            try {
+                                final int flags = data.getFlags()
+                                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+
+                                getContentResolver().takePersistableUriPermission(
+                                        imagenSeleccionada,
+                                        flags & Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                );
+
+                                ivImagen.setImageURI(imagenSeleccionada);
+
+                            } catch (SecurityException e) {
+                                imagenSeleccionada = null;
+                                Toast.makeText(this,
+                                        getString(R.string.error_imagen_seleccion),
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        }
                     }
                 }
         );
@@ -143,6 +164,7 @@ public class CrearPublicacionActivity extends AppCompatActivity {
         nuevaPublicacion.setUbicacion(ubicacion);
         nuevaPublicacion.setPropietario(usuario.getNombre());
         nuevaPublicacion.setPropietarioId(usuario.getId());
+        nuevaPublicacion.setImagenUri(imagenSeleccionada != null ? imagenSeleccionada.toString() : "");
 
         executor.execute(() -> {
             database.publicacionDao().insertar(nuevaPublicacion);

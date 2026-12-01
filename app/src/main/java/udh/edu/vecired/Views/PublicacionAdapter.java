@@ -2,9 +2,11 @@ package udh.edu.vecired.Views;
 
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -51,6 +53,15 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
         holder.tvPropietario.setText(publicacion.getPropietario());
         holder.tvEstado.setText(publicacion.getEstado());
 
+        String imagenUri = publicacion.getImagenUri();
+
+        if (imagenUri != null && !imagenUri.isEmpty()) {
+            holder.ivImagen.setVisibility(View.VISIBLE);
+            holder.ivImagen.setImageURI(Uri.parse(imagenUri));
+        } else {
+            holder.ivImagen.setVisibility(View.GONE);
+        }
+
         holder.itemView.setOnClickListener(v -> {
             Context context = v.getContext();
 
@@ -78,6 +89,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
 
         TextView tvTitulo, tvCategoria, tvDescripcion;
         TextView tvUbicacion, tvPropietario, tvEstado;
+        ImageView ivImagen;
 
         public PublicacionViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -88,6 +100,7 @@ public class PublicacionAdapter extends RecyclerView.Adapter<PublicacionAdapter.
             tvUbicacion = itemView.findViewById(R.id.tvUbicacion);
             tvPropietario = itemView.findViewById(R.id.tvPropietario);
             tvEstado = itemView.findViewById(R.id.tvEstado);
+            ivImagen = itemView.findViewById(R.id.ivImagenPublicacion);
         }
     }
 }

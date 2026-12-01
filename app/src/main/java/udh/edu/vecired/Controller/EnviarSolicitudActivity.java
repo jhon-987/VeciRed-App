@@ -70,7 +70,7 @@ public class EnviarSolicitudActivity extends AppCompatActivity {
             return;
         }
 
-        if (publicacionId == -1 || propietarioId == -1) {
+        if (publicacionId <= 0 || propietarioId <= 0) {
             Toast.makeText(this,
                     "No se encontró la publicación",
                     Toast.LENGTH_SHORT).show();
@@ -87,14 +87,19 @@ public class EnviarSolicitudActivity extends AppCompatActivity {
         int seleccionado = rgTipoSolicitud.getCheckedRadioButtonId();
 
         if (seleccionado == -1) {
-            Toast.makeText(this,
-                    "Selecciona el tipo de solicitud",
+            Toast.makeText(this, "Selecciona el tipo de solicitud",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String tipo = seleccionado == R.id.rbPrestamo
-                ? "PRESTAMO" : "INTERCAMBIO";
+        String tipo;
+        if (seleccionado == R.id.rbPrestamo) {
+            tipo = "PRESTAMO";
+        } else if (seleccionado == R.id.rbIntercambio) {
+            tipo = "INTERCAMBIO";
+        } else {
+            return;
+        }
 
         String mensaje = etMensaje.getText().toString().trim();
 

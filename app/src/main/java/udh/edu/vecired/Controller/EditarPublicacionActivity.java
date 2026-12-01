@@ -1,13 +1,18 @@
 package udh.edu.vecired.Controller;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,17 +29,17 @@ import udh.edu.vecired.R;
 
 public class EditarPublicacionActivity extends AppCompatActivity {
 
-    private EditText etTitulo, etDescripcion, etEstado, etUbicacion;
+    private EditText etTitulo, etDescripcion, etUbicacion;
     private Spinner spCategoria;
-
-    private Button btnGuardarCambios, btnCancelarEdicion;
+    private ImageView ivEditarImagen;
+    private Uri imagenSeleccionada;
+    private Button btnGuardarCambios, btnCancelarEdicion, btnSeleccionarImagen;
 
     private int idPublicacion;
     private AppDatabase database;
 
-    private final ExecutorService executor =
-            Executors.newSingleThreadExecutor();
-
+    private ActivityResultLauncher<Intent> selectorImagen;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private UsuarioController usuarioController;
 
     @Override
@@ -52,8 +57,9 @@ public class EditarPublicacionActivity extends AppCompatActivity {
         etTitulo = findViewById(R.id.etEditarTitulo);
         etDescripcion = findViewById(R.id.etEditarDescripcion);
         spCategoria = findViewById(R.id.spEditarCategoria);
-        etEstado = findViewById(R.id.etEditarEstado);
         etUbicacion = findViewById(R.id.etEditarUbicacion);
+        ivEditarImagen = findViewById(R.id.ivEditarImagen);
+        btnSeleccionarImagen = findViewById(R.id.btnSeleccionarImagenEdicion);
 
         btnGuardarCambios = findViewById(R.id.btnGuardarCambios);
         btnCancelarEdicion = findViewById(R.id.btnCancelarEdicion);
@@ -74,11 +80,48 @@ public class EditarPublicacionActivity extends AppCompatActivity {
         btnCancelarEdicion.setOnClickListener(v -> finish());
 
         btnGuardarCambios.setOnClickListener(v -> guardarCambios());
+
+        selectorImagen = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                resultado -> {
+                    if (resultado.getResultCode() == RESULT_OK
+                            && resultado.getData() != null) {
+
+                        Intent data = resultado.getData();
+                        Uri uri = data.getData();
+
+                        if (uri != null) {
+                            try {
+                                getContentResolver().takePersistableUriPermission(
+                                        uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                );
+
+                                imagenSeleccionada = uri;
+                                ivEditarImagen.setImageURI(uri);
+
+                                ivEditarImagen.setVisibility(android.view.View.VISIBLE);
+
+                            } catch (SecurityException e) {
+                                Toast.makeText(this,
+                                        R.string.error_imagen_seleccion,
+                                        Toast.LENGTH_SHORT).show();
+                                imagenSeleccionada = null;
+                            }
+                        }
+                    }
+                }
+        );
+
+        btnSeleccionarImagen.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.setType("image/*");
+            selectorImagen.launch(intent);
+        });
     }
 
     private void cargarPublicacion() {
 
-        if (idPublicacion == -1) {
+        if (idPublicacion <= 0) {
             Toast.makeText(this, getString(R.string.error_publicacion_no_valida),
                     Toast.LENGTH_SHORT).show();
             finish();
@@ -109,8 +152,16 @@ public class EditarPublicacionActivity extends AppCompatActivity {
                 }
 
                 spCategoria.setSelection(posicion);
-                etEstado.setText(publicacion.getEstado());
                 etUbicacion.setText(publicacion.getUbicacion());
+
+                String imagenUri = publicacion.getImagenUri();
+
+                if (imagenUri != null && !imagenUri.isEmpty()) {
+                    ivEditarImagen.setVisibility(android.view.View.VISIBLE);
+                    ivEditarImagen.setImageURI(Uri.parse(imagenUri));
+                } else {
+                    ivEditarImagen.setVisibility(android.view.View.GONE);
+                }
             });
         });
     }
@@ -119,7 +170,6 @@ public class EditarPublicacionActivity extends AppCompatActivity {
 
         String titulo = etTitulo.getText().toString().trim();
         String descripcion = etDescripcion.getText().toString().trim();
-        String estado = etEstado.getText().toString().trim();
         String ubicacion = etUbicacion.getText().toString().trim();
 
         if (titulo.isEmpty()) {
@@ -141,11 +191,6 @@ public class EditarPublicacionActivity extends AppCompatActivity {
         }
 
         String categoria = spCategoria.getSelectedItem().toString();
-        if (estado.isEmpty()) {
-            etEstado.setError(getString(R.string.error_estado_publicacion));
-            etEstado.requestFocus();
-            return;
-        }
 
         if (ubicacion.isEmpty()) {
             etUbicacion.setError(getString(R.string.error_ubicacion));
@@ -176,8 +221,11 @@ public class EditarPublicacionActivity extends AppCompatActivity {
             publicacion.setTitulo(titulo);
             publicacion.setDescripcion(descripcion);
             publicacion.setCategoria(categoria);
-            publicacion.setEstado(estado);
             publicacion.setUbicacion(ubicacion);
+
+            if (imagenSeleccionada != null) {
+                publicacion.setImagenUri(imagenSeleccionada.toString());
+            }
 
             database.publicacionDao().actualizar(publicacion);
 

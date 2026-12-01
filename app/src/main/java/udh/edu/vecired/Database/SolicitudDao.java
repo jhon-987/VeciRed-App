@@ -27,17 +27,23 @@ public interface SolicitudDao {
     @Query("SELECT * FROM solicitudes WHERE propietarioId = :usuarioId ORDER BY id DESC")
     List<Solicitud> obtenerRecibidas(int usuarioId);
 
-    @Query("SELECT * FROM solicitudes WHERE id = :solicitudId LIMIT 1")
-    List<Solicitud> obtenerPorId(int solicitudId);
-
     @Query("SELECT * FROM solicitudes WHERE publicacionId = :publicacionId " +
             "AND solicitanteId = :solicitanteId " +
             "AND estado = 'PENDIENTE' LIMIT 1")
     Solicitud buscarSolicitudPendiente(int publicacionId, int solicitanteId);
 
-    @Query("UPDATE solicitudes SET estado = 'ACEPTADA' WHERE id = :solicitudId")
-    void aceptarSolicitud(int solicitudId);
+    @Query("SELECT * FROM solicitudes WHERE id = :solicitudId LIMIT 1")
+    Solicitud obtenerSolicitudPorId(int solicitudId);
 
-    @Query("UPDATE solicitudes SET estado = 'RECHAZADA' WHERE id = :solicitudId")
-    void rechazarSolicitud(int solicitudId);
+    @Query("UPDATE solicitudes SET estado = 'ACEPTADA' WHERE id = :solicitudId " +
+            "AND propietarioId = :usuarioId AND estado = 'PENDIENTE'")
+    int aceptarSolicitudValidada(int solicitudId, int usuarioId);
+
+    @Query("UPDATE solicitudes SET estado = 'RECHAZADA' WHERE id = :solicitudId " +
+            "AND propietarioId = :usuarioId AND estado = 'PENDIENTE'")
+    int rechazarSolicitudValidada(int solicitudId, int usuarioId);
+
+    @Query("UPDATE solicitudes SET estado = 'RECHAZADA' WHERE publicacionId = :publicacionId " +
+            "AND id != :solicitudId AND estado = 'PENDIENTE'")
+    int rechazarOtrasPendientes(int publicacionId, int solicitudId);
 }

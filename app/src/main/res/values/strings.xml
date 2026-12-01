@@ -65,6 +65,7 @@
     <string name="error_sesion_publicacion">Debes iniciar sesión para publicar</string>
     <string name="mensaje_publicacion_exitosa">Publicación registrada correctamente</string>
     <string name="mensaje_error_publicacion">No se pudo registrar la publicación</string>
+    <string name="error_imagen_seleccion">No se pudo acceder a la imagen seleccionada.</string>
 
     <!-- MIS PUBLICACIONES -->
     <string name="titulo_mis_publicaciones">Mis publicaciones</string>
@@ -72,6 +73,7 @@
 
     <!-- DETALLE DE PUBLICACIÓN -->
     <string name="detalle_publicacion">Detalle de publicación</string>
+    <string name="detalle_imagen_publicacion">Imagen de la publicación</string>
     <string name="detalle_categoria">Categoría: %1$s</string>
     <string name="detalle_descripcion">Descripción: %1$s</string>
     <string name="detalle_estado">Estado: %1$s</string>
@@ -95,7 +97,6 @@
     <string name="editar_titulo">Título</string>
     <string name="editar_descripcion">Descripción</string>
     <string name="editar_categoria">Categoría</string>
-    <string name="editar_estado">Estado</string>
     <string name="editar_ubicacion">Ubicación</string>
     <string name="hint_editar_ubicacion">Ingresa la ubicación de la publicación</string>
     <string name="guardar_cambios">Guardar cambios</string>
@@ -133,6 +134,7 @@
     <!-- Validaciones -->
     <string name="error_sesion_solicitud">Debes iniciar sesión para solicitar</string>
     <string name="error_solicitud_propia">No puedes solicitar tu propia publicación</string>
+
     <!-- MENSAJES Y CHAT -->
     <string name="mensaje_vacio">Escribe un mensaje</string>
     <string name="chat">Chat</string>
@@ -175,7 +177,6 @@
         <item quantity="one">%d valoración</item>
         <item quantity="other">%d valoraciones</item>
     </plurals>
-
 
     <!-- MENÚ DE NAVEGACIÓN -->
     <string name="menu_inicio">Inicio</string>

@@ -1,6 +1,5 @@
 package udh.edu.vecired.Database;
 
-
 import android.content.Context;
 
 import androidx.room.Database;
@@ -15,7 +14,7 @@ import udh.edu.vecired.Models.Valoracion;
 
 @Database(
         entities = {Usuario.class, Publicacion.class, Solicitud.class, Mensaje.class, Valoracion.class},
-        version = 5,
+        version = 6,
         exportSchema = false
         )
 

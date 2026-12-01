@@ -44,18 +44,26 @@
             android:layout_height="wrap_content" />
 
         <EditText
-            android:id="@+id/etEditarEstado"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/editar_estado"
-            android:inputType="textCapSentences" />
-
-        <EditText
             android:id="@+id/etEditarUbicacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/hint_editar_ubicacion"
             android:inputType="textCapSentences|textPostalAddress" />
+
+        <ImageView
+            android:id="@+id/ivEditarImagen"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="@string/detalle_imagen_publicacion" />
+
+        <Button
+            android:id="@+id/btnSeleccionarImagenEdicion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/seleccionar_imagen"
+            android:textAllCaps="false" />
 
         <Button
             android:id="@+id/btnGuardarCambios"

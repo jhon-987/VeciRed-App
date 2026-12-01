@@ -22,6 +22,15 @@
             android:textColor="@color/verde_principal"
             android:paddingBottom="24dp" />
 
+        <ImageView
+            android:id="@+id/ivDetalleImagen"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginBottom="16dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/detalle_imagen_publicacion"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tvDetalleTitulo"
             android:layout_width="match_parent"

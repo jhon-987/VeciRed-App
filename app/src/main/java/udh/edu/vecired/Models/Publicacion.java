@@ -17,6 +17,7 @@ public class Publicacion {
     private String ubicacion;
     private String propietario;
     private int propietarioId;
+    private String imagenUri;
 
     public Publicacion() {
     }
@@ -83,5 +84,13 @@ public class Publicacion {
 
     public void setPropietarioId(int propietarioId) {
         this.propietarioId = propietarioId;
+    }
+
+    public String getImagenUri() {
+        return imagenUri;
+    }
+
+    public void setImagenUri(String imagenUri) {
+        this.imagenUri = imagenUri;
     }
 }

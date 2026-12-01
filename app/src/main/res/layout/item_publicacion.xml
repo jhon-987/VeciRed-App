@@ -17,6 +17,15 @@
         android:textSize="18sp"
         android:textStyle="bold" />
 
+    <ImageView
+        android:id="@+id/ivImagenPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="@string/detalle_imagen_publicacion" />
+
     <TextView
         android:id="@+id/tvCategoria"
         android:layout_width="wrap_content"

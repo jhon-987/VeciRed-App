@@ -12,8 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import udh.edu.vecired.Controller.RegistrarValoracionActivity;
 import udh.edu.vecired.Controller.SolicitudController;
@@ -27,9 +25,6 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
     private final List<Usuario> listaUsuarios;
     private final SolicitudController solicitudController;
     private final int usuarioActualId;
-
-    private final ExecutorService executor =
-            Executors.newSingleThreadExecutor();
 
     public SolicitudesRecibidasAdapter(
             List<Solicitud> listaSolicitudes,
@@ -54,12 +49,12 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
     @Override
     public void onBindViewHolder(@NonNull SolicitudViewHolder holder, int position) {
         Solicitud solicitud = listaSolicitudes.get(position);
-        Usuario usuario = listaUsuarios.get(position);
+        Usuario usuario = position < listaUsuarios.size()
+                ? listaUsuarios.get(position)
+                : null;
 
         if (usuario != null) {
-            holder.tvSolicitante.setText(
-                    "Solicitante: " + usuario.getNombre()
-            );
+            holder.tvSolicitante.setText("Solicitante: " + usuario.getNombre());
         } else {
             holder.tvSolicitante.setText("Solicitante desconocido");
         }
@@ -123,16 +118,30 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
 
         if (aceptar) {
             solicitudController.aceptarSolicitud(
-                    solicitud.getId(),
+                    solicitud.getId(), usuarioActualId,
                     resultado -> {
                         if (resultado) {
                             solicitud.setEstado("ACEPTADA");
+                            for (int i = 0; i < listaSolicitudes.size(); i++) {
+                                Solicitud otra = listaSolicitudes.get(i);
+
+                                if (otra.getPublicacionId() == solicitud.getPublicacionId()
+                                        && otra.getId() != solicitud.getId()
+                                        && "PENDIENTE".equals(otra.getEstado())) {
+
+                                    otra.setEstado("RECHAZADA");
+                                }
+                            }
+                            Toast.makeText(holder.itemView.getContext(), "Solicitud aceptada",
+                                    Toast.LENGTH_SHORT).show();
+                            notifyDataSetChanged();
+                        }
+                        else {
                             Toast.makeText(
                                     holder.itemView.getContext(),
-                                    "Solicitud aceptada",
+                                    "No se pudo aceptar la solicitud",
                                     Toast.LENGTH_SHORT
                             ).show();
-                            notifyItemChanged(holder.getAdapterPosition());
                         }
 
                         holder.btnAceptar.setEnabled(true);
@@ -141,7 +150,7 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
             );
         } else {
             solicitudController.rechazarSolicitud(
-                    solicitud.getId(),
+                    solicitud.getId(), usuarioActualId,
                     resultado -> {
                         if (resultado) {
                             solicitud.setEstado("RECHAZADA");
@@ -150,7 +159,13 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
                                     "Solicitud rechazada",
                                     Toast.LENGTH_SHORT
                             ).show();
-                            notifyItemChanged(holder.getAdapterPosition());
+                            notifyDataSetChanged();
+                        } else {
+                            Toast.makeText(
+                                    holder.itemView.getContext(),
+                                    "No se pudo rechazar la solicitud",
+                                    Toast.LENGTH_SHORT
+                            ).show();
                         }
 
                         holder.btnAceptar.setEnabled(true);
@@ -165,7 +180,7 @@ public class SolicitudesRecibidasAdapter extends RecyclerView.Adapter<Solicitude
         holder.btnFinalizarSolicitud.setEnabled(false);
 
         solicitudController.completarSolicitud(
-                solicitud.getId(),
+                solicitud.getId(), usuarioActualId,
                 resultado -> {
 
                     if (resultado) {

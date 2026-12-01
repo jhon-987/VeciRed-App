@@ -22,7 +22,10 @@
         android:id="@+id/btnCrearPublicacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
         android:text="@string/crear_publicacion"
         android:textAllCaps="false"
         android:backgroundTint="#198754"
@@ -36,7 +39,10 @@
         android:textSize="23sp"
         android:textStyle="bold"
         android:textColor="@color/verde_principal"
-        android:padding="20dp" />
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp" />
 
     <TextView
         android:id="@+id/tvSubtitulo"
@@ -47,7 +53,7 @@
         android:textColor="@color/gris_texto"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="12dp" />
+        android:paddingBottom="5dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -61,7 +67,7 @@
         <EditText
             android:id="@+id/etBuscarPublicacion"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="30dp"
             android:layout_weight="1"
             android:hint="¿Qué estás buscando?"
             android:singleLine="true"
@@ -75,8 +81,8 @@
 
         <ImageButton
             android:id="@+id/btnFiltro"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_marginStart="10dp"
             android:background="@drawable/bg_boton_filtro"
             android:src="@drawable/ic_filtro"
@@ -90,7 +96,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
         android:clipToPadding="false" />
 
 </LinearLayout>
