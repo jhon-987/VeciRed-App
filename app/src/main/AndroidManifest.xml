@@ -22,10 +22,10 @@
             android:name=".Controller.RegistroActivity"
             android:exported="false" />
         <activity
-            android:name=".Controller.MainActivity"
+            android:name=".Controller.LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".Controller.LoginActivity"
+            android:name=".Controller.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -63,10 +63,6 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Controller.MisChatsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Controller.ValoracionController"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

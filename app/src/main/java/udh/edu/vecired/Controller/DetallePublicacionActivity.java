@@ -73,11 +73,16 @@ public class DetallePublicacionActivity extends AppCompatActivity {
         btnVolver.setOnClickListener(v -> finish());
 
         btnSolicitar.setOnClickListener(v -> {
-
             Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
 
             if (usuarioActual == null) {
-                Toast.makeText(this, R.string.error_sesion_solicitud, Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this, "Inicia sesión para continuar",
+                        Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(
+                        DetallePublicacionActivity.this,
+                        LoginActivity.class
+                ));
                 return;
             }
 
@@ -101,7 +106,13 @@ public class DetallePublicacionActivity extends AppCompatActivity {
             Usuario usuarioActual = usuarioController.obtenerUsuarioActual();
 
             if (usuarioActual == null) {
-                Toast.makeText(this, R.string.error_sesion_chat, Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this, "Inicia sesión para continuar",
+                        Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(
+                        DetallePublicacionActivity.this,
+                        LoginActivity.class
+                ));
                 return;
             }
 

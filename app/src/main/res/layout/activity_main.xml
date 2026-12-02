@@ -15,8 +15,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/verde_principal"
         app:title="VeciRed"
-        app:titleTextColor="@android:color/white"
-        app:menu="@menu/menu_principal" />
+        app:titleTextColor="@android:color/white" />
 
     <Button
         android:id="@+id/btnCrearPublicacion"

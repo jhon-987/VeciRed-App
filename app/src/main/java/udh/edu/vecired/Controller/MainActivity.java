@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.PopupMenu;
+import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
 
@@ -44,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
     private String categoriaSeleccionada = "Todas las categorías";
     private String textoBusqueda = "";
 
+    private UsuarioController usuarioController;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,6 +60,9 @@ public class MainActivity extends AppCompatActivity {
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
+        usuarioController = new UsuarioController(this);
+        invalidateOptionsMenu();
 
         database = AppDatabase.getDatabase(this);
 
@@ -108,11 +114,15 @@ public class MainActivity extends AppCompatActivity {
         btnCrearPublicacion = findViewById(R.id.btnCrearPublicacion);
 
         btnCrearPublicacion.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    CrearPublicacionActivity.class
-            );
-            startActivity(intent);
+            Toast.makeText(
+                    this, "Inicia sesión para continuar",
+                    Toast.LENGTH_SHORT).show();
+            if (usuarioController.obtenerUsuarioActual() == null) {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
+                return;
+            }
+
+            startActivity(new Intent(MainActivity.this, CrearPublicacionActivity.class));
         });
     }
 
@@ -145,13 +155,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        invalidateOptionsMenu();
         filtrarPublicaciones();
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_principal, menu);
-        return true;
+        if (usuarioController.obtenerUsuarioActual() != null) {
+            getMenuInflater().inflate(R.menu.menu_principal, menu);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -209,9 +223,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (id == R.id.menu_cerrar_sesion) {
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
+            usuarioController.cerrarSesion();
+            invalidateOptionsMenu();
+            Toast.makeText(this, "Cerrando sesión",
+                    Toast.LENGTH_SHORT
+            ).show();
             return true;
         }
 
