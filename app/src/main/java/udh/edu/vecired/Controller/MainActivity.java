@@ -33,6 +33,7 @@ import udh.edu.vecired.Views.PublicacionAdapter;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final int MENU_INICIAR_SESION = 1001;
     private RecyclerView rvPublicaciones;
     private PublicacionAdapter adapter;
     private Button btnCrearPublicacion;
@@ -163,15 +164,22 @@ public class MainActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         if (usuarioController.obtenerUsuarioActual() != null) {
             getMenuInflater().inflate(R.menu.menu_principal, menu);
-            return true;
+        } else {
+            MenuItem item = menu.add(Menu.NONE, MENU_INICIAR_SESION, Menu.NONE, "Iniciar sesión");
+            item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         }
-        return false;
+        return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
 
         int id = item.getItemId();
+
+        if (id == MENU_INICIAR_SESION) {
+            startActivity(new Intent(MainActivity.this, LoginActivity.class));
+            return true;
+        }
 
         if (id == R.id.menu_inicio) {
             return true;
